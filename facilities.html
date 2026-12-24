@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function Hall &amp; Amenities - E &amp; C Hotel</title>
+    <meta name="description" content="Explore our Function Hall event venue and 11 complimentary hotel amenities including breakfast, Wi-Fi, airport transfer, and parking in Laoag City.">
+    <meta name="theme-color" content="#09090b">
+    <link rel="icon" type="image/png" href="images/ec_logo.png">
+
+    <script>
+        (function () {
+            const t = localStorage.getItem('ec_ads_theme');
+            document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark');
+            document.documentElement.classList.add('ec-preload');
+            setTimeout(function () { document.documentElement.classList.remove('ec-preload'); }, 1500);
+        })();
+    </script>
+    <style>
+        html[data-theme="dark"], html[data-theme="dark"] body { background-color: #09090b !important; color: #f5f0e1; }
+        html[data-theme="light"], html[data-theme="light"] body { background-color: #f5efe1 !important; }
+        html.ec-preload body > *:not(#ec-immersive-loader) { visibility: hidden !important; }
+    </style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@400;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        .venue-showcase-card {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .venue-showcase-card:hover { transform: translateY(-4px); }
+        .venue-media-col {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background-color: #141414;
+        }
+        .venue-img-wrap {
+            position: relative;
+            overflow: hidden;
+            cursor: zoom-in;
+            background-color: #141414;
+            flex-grow: 1;
+            min-height: 310px;
+        }
+        .venue-showcase-img {
+            width: 100%;
+            height: 100%;
+            min-height: 310px;
+            max-height: 410px;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.22s ease, transform 0.45s ease;
+        }
+        .venue-showcase-card:hover .venue-showcase-img { transform: scale(1.03); }
+        .venue-thumbs-bar {
+            background: #101012;
+            padding: 10px 12px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .venue-badge-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 3;
+            background: rgba(17, 17, 17, 0.84);
+            color: #e8cc6b;
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            backdrop-filter: blur(6px);
+        }
+        .venue-highlight-pill {
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 0.34rem 0.75rem;
+            border-radius: 50px;
+            background-color: #faf8f3;
+            color: #4a3b10;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+        }
+        html[data-theme="dark"] .venue-highlight-pill {
+            background-color: rgba(20, 20, 20, 0.14);
+            color: #141414;
+            border-color: rgba(17, 17, 17, 0.3);
+        }
+        .facility-card {
+            border-radius: 16px;
+            border-top: 4px solid #d4af37 !important;
+        }
+        .facility-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #8c6d1f;
+            font-size: 1.45rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .facility-card-title { color: #1c1c1c; }
+        .facility-card-desc { color: #4f4838; }
+        html[data-theme="dark"] .facility-icon-box {
+            background: #141414 !important;
+            border-color: rgba(17, 17, 17, 0.65) !important;
+            color: #e8cc6b !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+        }
+        html[data-theme="dark"] .facility-card-title { color: #111111 !important; }
+        html[data-theme="dark"] .facility-card-desc { color: #241e0a !important; }
+        .lb-stage {
+            position: relative;
+            background: #09090b;
+        }
+        .lb-caption-bar {
+            background: #141414;
+            color: #f5f0e1;
+            border-top: 1px solid rgba(212, 175, 55, 0.35);
+        }
+    </style>
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <!-- Separate Featured Venue Showcase: Function Hall -->
+    <section class="container my-5 px-3 px-md-4">
+        <div class="text-center mb-4 ec-reveal">
+            <h2 class="fw-bold h-font">FUNCTION HALL</h2>
+            <div class="h-line"></div>
+            <p class="text-muted small mt-3 mb-0">
+                Celebrate special milestones, host corporate seminars, and gather comfortably right within our hotel grounds.
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center" id="featuredVenuesGrid"></div>
+    </section>
+
+    <!-- All 11 Inclusions & Amenities -->
+    <section class="container mb-5 pt-2 px-3 px-md-4">
+        <div class="text-center mb-4 ec-reveal">
+            <h2 class="fw-bold h-font">INCLUSIONS &amp; AMENITIES</h2>
+            <div class="h-line"></div>
+            <p class="text-muted small mt-3 mb-0">
+                Enjoy thoughtful amenities designed to make your stay comfortable, relaxing, and convenient.
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center" id="facilitiesGrid"></div>
+    </section>
+
+    <!-- Venue Photo Fullscreen Lightbox Modal (With Multi-Photo Cycling) -->
+    <div class="modal fade" id="venueLightboxModal" tabindex="-1" aria-labelledby="venueLightboxTitle" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 shadow rounded-4 overflow-hidden">
+                <div class="modal-header py-3" style="background-color: #141414; color: #e8cc6b; border-bottom: 2px solid #d4af37;">
+                    <h5 class="modal-title fw-semibold mb-0" id="venueLightboxTitle">Venue Preview</h5>
+                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0 lb-stage text-center">
+                    <button type="button" id="venueLbPrev" class="ec-gal-nav prev d-none" aria-label="Previous photo">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <img id="venueLightboxImg" src="" alt="Venue Photo" class="img-fluid w-100" style="max-height: 74vh; object-fit: contain;">
+                    <button type="button" id="venueLbNext" class="ec-gal-nav next d-none" aria-label="Next photo">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                    <div class="lb-caption-bar px-4 py-2 d-flex justify-content-between align-items-center small">
+                        <span id="venueLbCaption"></span>
+                        <span id="venueLbCounter" class="text-warning fw-semibold"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/site.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            const { escapeHtml, renderFacIcon, resolveGallery, renderHeader, renderFooter } = window.EC_UI;
+            const S = window.EC_SITE;
+
+            renderHeader('facilities.html');
+            renderFooter();
+
+            const venues = Array.isArray(S.featuredVenues) && S.featuredVenues.length ? S.featuredVenues : [];
+            const venuesGrid = document.getElementById('featuredVenuesGrid');
+            const isSingleVenue = venues.length === 1;
+
+            // Lightbox state (supports multi-photo navigation + keyboard arrows)
+            const lbModalEl = document.getElementById('venueLightboxModal');
+            const lbImg = document.getElementById('venueLightboxImg');
+            const lbTitle = document.getElementById('venueLightboxTitle');
+            const lbCap = document.getElementById('venueLbCaption');
+            const lbCnt = document.getElementById('venueLbCounter');
+            const lbPrev = document.getElementById('venueLbPrev');
+            const lbNext = document.getElementById('venueLbNext');
+            const lbModal = lbModalEl && typeof bootstrap !== 'undefined'
+                ? bootstrap.Modal.getOrCreateInstance(lbModalEl)
+                : null;
+
+            let activeLbGallery = [];
+            let activeLbIdx = 0;
+            let activeLbTitle = 'Venue Preview';
+
+            function renderLightboxSlide() {
+                const item = activeLbGallery[activeLbIdx];
+                if (!item) return;
+                lbTitle.textContent = activeLbTitle;
+                lbImg.src = item.src;
+                lbImg.alt = item.caption || activeLbTitle;
+                lbCap.textContent = item.caption || activeLbTitle;
+                lbCnt.textContent = `${activeLbIdx + 1} / ${activeLbGallery.length}`;
+                const multi = activeLbGallery.length > 1;
+                lbPrev.classList.toggle('d-none', !multi);
+                lbNext.classList.toggle('d-none', !multi);
+            }
+
+            lbPrev.addEventListener('click', function () {
+                if (activeLbGallery.length < 2) return;
+                activeLbIdx = (activeLbIdx - 1 + activeLbGallery.length) % activeLbGallery.length;
+                renderLightboxSlide();
+            });
+            lbNext.addEventListener('click', function () {
+                if (activeLbGallery.length < 2) return;
+                activeLbIdx = (activeLbIdx + 1) % activeLbGallery.length;
+                renderLightboxSlide();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (!lbModalEl || !lbModalEl.classList.contains('show') || activeLbGallery.length < 2) return;
+                if (e.key === 'ArrowLeft') lbPrev.click();
+                if (e.key === 'ArrowRight') lbNext.click();
+            });
+
+            // Resolve every venue's real available gallery photos
+            const preparedVenues = [];
+            for (const v of venues) {
+                const rawItems = Array.isArray(v.gallery) && v.gallery.length
+                    ? v.gallery
+                    : [{ paths: v.image_paths || ['images/facilities/854.jpg'], caption: v.title }];
+                let resolved = await resolveGallery(rawItems);
+                if (!resolved.length) {
+                    const fallbackPath = (v.image_paths && v.image_paths[0]) || 'images/facilities/854.jpg';
+                    resolved = [{ src: fallbackPath, caption: v.title }];
+                }
+                preparedVenues.push({ venue: v, gallery: resolved });
+            }
+
+            venuesGrid.innerHTML = preparedVenues.map(({ venue: v, gallery }, vIdx) => {
+                const first = gallery[0];
+                const multi = gallery.length > 1;
+                const highlightsHtml = (v.highlights || []).map(item => `
+                    <span class="venue-highlight-pill">
+                        <i class="bi bi-check-circle-fill text-warning me-1"></i>${escapeHtml(item)}
+                    </span>
+                `).join('');
+
+                const mediaBlock = `
+                    <div class="venue-media-col">
+                        <div class="venue-img-wrap" data-vidx="${vIdx}">
+                            <button type="button" class="ec-gal-nav prev venue-prev-btn ${multi ? '' : 'd-none'}" data-vidx="${vIdx}" aria-label="Previous venue photo">
+                                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                            </button>
+                            <img src="${escapeHtml(first.src)}"
+                                 class="venue-showcase-img"
+                                 id="venueMainImg_${vIdx}"
+                                 loading="lazy"
+                                 alt="${escapeHtml(first.caption || v.title)}">
+                            <button type="button" class="ec-gal-nav next venue-next-btn ${multi ? '' : 'd-none'}" data-vidx="${vIdx}" aria-label="Next venue photo">
+                                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                            </button>
+                            <span class="venue-badge-tag">${escapeHtml(v.badge)}</span>
+                            <div class="ec-gal-caption-bar">
+                                <span class="ec-gal-pill" id="venueCap_${vIdx}">${escapeHtml(first.caption || v.title)}</span>
+                                <span class="ec-gal-pill" id="venueCnt_${vIdx}">
+                                    <i class="bi bi-arrows-fullscreen me-1"></i>${multi ? `1 / ${gallery.length}` : 'View Photo'}
+                                </span>
+                            </div>
+                        </div>
+                        ${multi ? `
+                            <div class="venue-thumbs-bar">
+                                <div class="ec-gal-thumbs p-0" id="venueThumbs_${vIdx}">
+                                    ${gallery.map((g, gIdx) => `
+                                        <button type="button" class="ec-gal-thumb ${gIdx === 0 ? 'active' : ''}"
+                                                data-vidx="${vIdx}" data-gidx="${gIdx}"
+                                                aria-label="View ${escapeHtml(g.caption || v.title)}">
+                                            <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.caption || v.title)}" loading="lazy">
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>` : ''}
+                    </div>`;
+
+                if (isSingleVenue) {
+                    return `
+                    <div class="col-12">
+                        <div class="card venue-showcase-card shadow-sm">
+                            <div class="row g-0 align-items-stretch">
+                                <div class="col-lg-6">${mediaBlock}</div>
+                                <div class="col-lg-6">
+                                    <div class="card-body p-4 p-lg-5 h-100 d-flex flex-column justify-content-center">
+                                        <h3 class="fw-bold h-font mb-1">${escapeHtml(v.title)}</h3>
+                                        <p class="small text-muted fw-medium mb-3">${escapeHtml(v.subtitle)}</p>
+                                        <p class="small lh-lg mb-4">${escapeHtml(v.description)}</p>
+                                        <div class="d-flex flex-wrap gap-2 mb-4">${highlightsHtml}</div>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <a href="contact.html?subject=${encodeURIComponent(v.inquirySubject || (v.title + ' Inquiry'))}"
+                                               class="btn custom-bg text-white px-4 py-2 fw-semibold shadow-none">
+                                                <i class="bi bi-calendar-event me-1"></i> Inquire About ${escapeHtml(v.title)}
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+
+                return `
+                <div class="col-lg-6">
+                    <div class="card venue-showcase-card shadow-sm h-100">
+                        ${mediaBlock}
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="fw-bold h-font mb-1">${escapeHtml(v.title)}</h4>
+                            <p class="small text-muted fw-medium mb-3">${escapeHtml(v.subtitle)}</p>
+                            <p class="small lh-lg mb-3">${escapeHtml(v.description)}</p>
+                            <div class="d-flex flex-wrap gap-2 mb-4">${highlightsHtml}</div>
+                            <div class="mt-auto">
+                                <a href="contact.html?subject=${encodeURIComponent(v.inquirySubject || (v.title + ' Inquiry'))}"
+                                   class="btn btn-sm custom-bg text-white px-4 py-2 fw-semibold shadow-none w-100">
+                                    <i class="bi bi-calendar-event me-1"></i> Inquire About ${escapeHtml(v.title)}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            // Wire up interactive gallery controls per venue
+            const venueIdxMap = preparedVenues.map(() => 0);
+
+            function setVenueSlide(vIdx, nextIdx) {
+                const entry = preparedVenues[vIdx];
+                if (!entry) return;
+                const gal = entry.gallery;
+                const idx = (nextIdx + gal.length) % gal.length;
+                venueIdxMap[vIdx] = idx;
+                const item = gal[idx];
+
+                const imgEl = document.getElementById(`venueMainImg_${vIdx}`);
+                const capEl = document.getElementById(`venueCap_${vIdx}`);
+                const cntEl = document.getElementById(`venueCnt_${vIdx}`);
+                const thumbsEl = document.getElementById(`venueThumbs_${vIdx}`);
+
+                if (imgEl) {
+                    imgEl.style.opacity = '0.25';
+                    setTimeout(() => {
+                        imgEl.src = item.src;
+                        imgEl.alt = item.caption || entry.venue.title;
+                        imgEl.style.opacity = '1';
+                    }, 110);
+                }
+                if (capEl) capEl.textContent = item.caption || entry.venue.title;
+                if (cntEl) {
+                    cntEl.innerHTML = `<i class="bi bi-arrows-fullscreen me-1"></i>${gal.length > 1 ? `${idx + 1} / ${gal.length}` : 'View Photo'}`;
+                }
+                if (thumbsEl) {
+                    thumbsEl.querySelectorAll('.ec-gal-thumb').forEach((btn, i) => {
+                        btn.classList.toggle('active', i === idx);
+                    });
+                }
+            }
+
+            venuesGrid.querySelectorAll('.venue-prev-btn').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const vIdx = parseInt(this.dataset.vidx, 10);
+                    setVenueSlide(vIdx, venueIdxMap[vIdx] - 1);
+                });
+            });
+            venuesGrid.querySelectorAll('.venue-next-btn').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const vIdx = parseInt(this.dataset.vidx, 10);
+                    setVenueSlide(vIdx, venueIdxMap[vIdx] + 1);
+                });
+            });
+            venuesGrid.querySelectorAll('.ec-gal-thumb').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    setVenueSlide(parseInt(this.dataset.vidx, 10), parseInt(this.dataset.gidx, 10));
+                });
+            });
+            venuesGrid.querySelectorAll('.venue-img-wrap').forEach(wrap => {
+                wrap.addEventListener('click', function () {
+                    if (!lbModal) return;
+                    const vIdx = parseInt(this.dataset.vidx, 10);
+                    const entry = preparedVenues[vIdx];
+                    if (!entry) return;
+                    activeLbGallery = entry.gallery;
+                    activeLbIdx = venueIdxMap[vIdx] || 0;
+                    activeLbTitle = entry.venue.title;
+                    renderLightboxSlide();
+                    lbModal.show();
+                });
+            });
+
+            // 11 Active Inclusions & Amenities Grid
+            document.getElementById('facilitiesGrid').innerHTML = S.facilities.map(fac => `
+                <div class="col-lg-4 col-md-6">
+                    <div class="card facility-card shadow-sm pop h-100">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="facility-icon-box">
+                                    ${renderFacIcon(fac)}
+                                </div>
+                                <h5 class="fw-bold facility-card-title m-0 ms-3">${escapeHtml(fac.name)}</h5>
+                            </div>
+                            <p class="small facility-card-desc mb-0 flex-grow-1 lh-base">${escapeHtml(fac.description)}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>

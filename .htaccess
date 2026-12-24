@@ -1,0 +1,24 @@
+# .htaccess - E&C Hotel Pre-Deployment Security Rules
+Options -Indexes
+
+# I-block ang direct public download ng database dumps, docs, composer files, at logs
+<FilesMatch "\.(sql|docx|doc|json|lock|md|log|bak|ini)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# I-block ang direct browser access sa config_google.php
+<Files "config_google.php">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</Files>
