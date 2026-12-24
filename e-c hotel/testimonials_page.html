@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Testimonials</title>
+    <link rel="icon" type="image/png" href="images/ec_logo.png">
+
+    <script>
+        (function () {
+            const t = localStorage.getItem('ec_ads_theme');
+            document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark');
+            document.documentElement.classList.add('ec-preload');
+            setTimeout(function () { document.documentElement.classList.remove('ec-preload'); }, 1500);
+        })();
+    </script>
+    <style>
+        html[data-theme="dark"], html[data-theme="dark"] body { background-color: #09090b !important; color: #f5f0e1; }
+        html[data-theme="light"], html[data-theme="light"] body { background-color: #f5efe1 !important; }
+        html.ec-preload body > *:not(#ec-immersive-loader) { visibility: hidden !important; }
+    </style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@400;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        .testimonial-card { border-radius: 16px; }
+        .testimonial-card .card-body {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .monogram-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #141414 0%, #26231d 100%);
+            color: #e8cc6b;
+            border: 1.5px solid #d4af37;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .user-review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid #d4af37;
+            flex-shrink: 0;
+        }
+        .testimonial-card .testimonial-text {
+            flex-grow: 1;
+            font-style: italic;
+            color: #3f3c36;
+            line-height: 1.65;
+            margin-bottom: 1rem;
+        }
+        html[data-theme="dark"] .testimonial-card .testimonial-text { color: #141414 !important; }
+        .ec-pagination .page-link {
+            color: #141414;
+            border-color: rgba(212, 175, 55, 0.45);
+            background-color: #ffffff;
+        }
+        .ec-pagination .page-link:hover {
+            background-color: rgba(212, 175, 55, 0.16);
+            color: #141414;
+        }
+        .ec-pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8222 100%);
+            border-color: #aa8222;
+            color: #111111;
+            font-weight: 700;
+        }
+        .ec-pagination .page-item.disabled .page-link {
+            color: #9e9a91;
+            background-color: #f8f5ee;
+        }
+        html[data-theme="dark"] .ec-pagination .page-link {
+            background-color: #171717;
+            color: #e8cc6b;
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+        html[data-theme="dark"] .ec-pagination .page-link:hover {
+            background-color: #292412;
+            color: #fff0b3;
+        }
+        html[data-theme="dark"] .ec-pagination .page-item.disabled .page-link {
+            background-color: #121212;
+            color: #6b6452;
+        }
+    </style>
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <div class="my-5 px-4 text-center">
+        <h2 class="fw-bold h-font">GUEST TESTIMONIALS</h2>
+        <div class="h-line"></div>
+        <p class="mt-3 mb-3 text-muted">
+            Read what our valued guests have to say about their comfortable and pet-friendly stay.
+        </p>
+        <a href="contact.html?subject=Guest%20Review" class="btn btn-sm custom-bg text-white rounded-pill px-4 py-2 shadow-none fw-semibold">
+            <i class="bi bi-pencil-square me-1"></i> Share Your Stay Feedback
+        </a>
+    </div>
+
+    <div class="container mb-5 px-3 px-md-4">
+        <div class="row g-4" id="testimonialsGrid"></div>
+        <nav aria-label="Testimonials pagination" class="mt-4" id="testimonialsPagination"></nav>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/site.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const { escapeHtml, getInitials, renderStars, renderHeader, renderFooter } = window.EC_UI;
+            const S = window.EC_SITE;
+
+            renderHeader('testimonials.html');
+            renderFooter();
+
+            const perPage = 6;
+            const items = S.testimonials || [];
+            const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+            const params = new URLSearchParams(window.location.search);
+            let currentPage = parseInt(params.get('page'), 10) || 1;
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const start = (currentPage - 1) * perPage;
+            const pageItems = items.slice(start, start + perPage);
+
+            document.getElementById('testimonialsGrid').innerHTML = pageItems.map(tm => {
+                const init = getInitials(tm.user_name);
+                const avatar = tm.profile_picture_path
+                    ? `<img src="${escapeHtml(tm.profile_picture_path)}" alt="${escapeHtml(tm.user_name)}" loading="lazy"
+                            class="user-review-avatar me-3"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+                       <div class="monogram-avatar me-3" style="display:none;">${escapeHtml(init)}</div>`
+                    : `<div class="monogram-avatar me-3">${escapeHtml(init)}</div>`;
+
+                return `
+                <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
+                    <div class="card testimonial-card shadow-sm pop w-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                ${avatar}
+                                <div>
+                                    <h6 class="card-title mb-0 fw-bold">${escapeHtml(tm.user_name)}</h6>
+                                    ${tm.room_name ? `
+                                        <span class="badge rounded-pill text-bg-light border small mt-1">
+                                            <i class="bi bi-patch-check-fill text-warning me-1"></i>Stayed in ${escapeHtml(tm.room_name)}
+                                        </span>` : ''}
+                                </div>
+                            </div>
+                            <div class="mb-2 text-warning">${renderStars(tm.rating)}</div>
+                            <blockquote class="testimonial-text">&ldquo;${escapeHtml(tm.testimonial_text)}&rdquo;</blockquote>
+                            <div class="small text-muted text-end mt-auto pt-2 border-top">
+                                <i class="bi bi-calendar3 me-1"></i>${escapeHtml(tm.testimonial_date)}
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            if (totalPages > 1) {
+                let pagHtml = '<ul class="pagination ec-pagination justify-content-center mb-0">';
+                pagHtml += currentPage > 1
+                    ? `<li class="page-item"><a class="page-link shadow-none" href="testimonials.html?page=${currentPage - 1}">Previous</a></li>`
+                    : '<li class="page-item disabled"><span class="page-link">Previous</span></li>';
+                for (let p = 1; p <= totalPages; p++) {
+                    pagHtml += `<li class="page-item ${p === currentPage ? 'active' : ''}"><a class="page-link shadow-none" href="testimonials.html?page=${p}">${p}</a></li>`;
+                }
+                pagHtml += currentPage < totalPages
+                    ? `<li class="page-item"><a class="page-link shadow-none" href="testimonials.html?page=${currentPage + 1}">Next</a></li>`
+                    : '<li class="page-item disabled"><span class="page-link">Next</span></li>';
+                pagHtml += '</ul>';
+                document.getElementById('testimonialsPagination').innerHTML = pagHtml;
+            }
+        });
+    </script>
+</body>
+</html>
