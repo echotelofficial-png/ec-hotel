@@ -141,3 +141,172 @@
     padding: 0 24px;
   }
 }
+
+/* =========================================================
+   E & C HOTEL — FULL-SCREEN IMAGE HERO
+   ========================================================= */
+.ec-hero-fullscreen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh; /* sakto pati sa mobile address bar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #09090b;
+    margin: 0;
+    padding: 0;
+}
+
+/* Background Slides Wrapper */
+.ec-hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.ec-hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.2s ease-in-out;
+    will-change: opacity, transform;
+}
+
+.ec-hero-slide.active {
+    opacity: 1;
+    animation: ecHeroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes ecHeroZoom {
+    from { transform: scale(1.04); }
+    to   { transform: scale(1.12); }
+}
+
+/* Dark Luxury Overlay */
+.ec-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 9, 11, 0.76) 0%,
+        rgba(9, 9, 11, 0.45) 45%,
+        rgba(9, 9, 11, 0.85) 100%
+    );
+    z-index: 1;
+}
+
+/* Text & Buttons Container */
+.ec-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 840px;
+    padding: 100px 20px 72px;
+}
+
+.ec-hero-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #f3da7b;
+    background: rgba(15, 15, 17, 0.58);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.ec-hero-title {
+    font-size: clamp(2.15rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.12;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+.ec-gold-text {
+    background: linear-gradient(135deg, #f3da7b 0%, #d4af37 55%, #b58c24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ec-hero-subtitle {
+    max-width: 620px;
+    font-size: clamp(0.95rem, 2vw, 1.12rem);
+    line-height: 1.65;
+    color: rgba(245, 240, 225, 0.92);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Buttons */
+.ec-hero-btn-primary {
+    background: linear-gradient(135deg, #d4af37 0%, #aa8222 100%);
+    color: #09090b;
+    border: none;
+    box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ec-hero-btn-primary:hover {
+    color: #09090b;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(212, 175, 55, 0.38);
+}
+
+.ec-hero-btn-outline {
+    background: rgba(15, 15, 17, 0.45);
+    color: #f5f0e1;
+    border: 1px solid rgba(243, 218, 123, 0.7);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ec-hero-btn-outline:hover {
+    background: rgba(212, 175, 55, 0.22);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Scroll Down Cue */
+.ec-hero-scroll {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: rgba(243, 218, 123, 0.85);
+    font-size: 1.65rem;
+    text-decoration: none;
+    animation: ecBounce 2s infinite;
+}
+
+.ec-hero-scroll:hover {
+    color: #f3da7b;
+}
+
+@keyframes ecBounce {
+    0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+    40% { transform: translate(-50%, -8px); }
+    60% { transform: translate(-50%, -4px); }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 576px) {
+    .ec-hero-content {
+        padding: 90px 16px 60px;
+    }
+
+    .ec-hero-btn-primary,
+    .ec-hero-btn-outline {
+        width: 100%;
+        max-width: 280px;
+    }
+}

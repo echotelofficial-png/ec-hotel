@@ -12,10 +12,10 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="E &amp; C Hotel">
     <meta property="og:locale" content="en_PH">
-    <meta property="og:url" content="https://YOUR-LIVE-DOMAIN.com/">
+    <meta property="og:url" content="https://echotelofficial-png.github.io/ec-hotel/">
     <meta property="og:title" content="E &amp; C Hotel — Experience Ilocano Hospitality in Laoag City">
     <meta property="og:description" content="Comfortable, pet-friendly stays inclusive of breakfast starting at ₱1,440/night along Airport Road, Brgy. 47 Bengcag (near NWU &amp; Laoag Airport).">
-    <meta property="og:image" content="https://YOUR-LIVE-DOMAIN.com/images/carousel/1.jpg">
+    <meta property="og:image" content="https://echotelofficial-png.github.io/ec-hotel/images/carousel/1.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="E &amp; C Hotel Laoag City Rooms and Hospitality">
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="E &amp; C Hotel — Experience Ilocano Hospitality in Laoag City">
     <meta name="twitter:description" content="Pet-friendly rooms inclusive of breakfast, Function Hall, and airport transfer in Laoag City.">
-    <meta name="twitter:image" content="https://YOUR-LIVE-DOMAIN.com/images/carousel/1.jpg">
+    <meta name="twitter:image" content="https://echotelofficial-png.github.io/ec-hotel/images/carousel/1.jpg">
 
     <!-- Structured Data (Google Hotel SEO Schema) -->
     <script type="application/ld+json">
@@ -112,72 +112,157 @@
     <link rel="stylesheet" href="css/theme.css">
 
     <style>
-        .hero-carousel-wrap {
+        /* Full-Screen Image Hero */
+        .ec-hero-fullscreen {
             position: relative;
-            border-radius: 18px;
-            overflow: hidden;
-            isolation: isolate;
-            transform: translateZ(0);
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-            background-color: #0b0b0b;
-        }
-        .hero-carousel-wrap .carousel-item { overflow: hidden; }
-        .hero-slide-img {
             width: 100%;
-            height: 440px;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #09090b;
+            isolation: isolate;
+        }
+        .ec-hero-slides {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .ec-hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            pointer-events: none;
+        }
+        .ec-hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        .ec-hero-img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
+            object-position: center;
             display: block;
-            transform: scale(1);
+            transform: scale(1.03);
             will-change: transform;
         }
-        .hero-carousel-wrap .carousel-item.active .hero-slide-img,
-        .hero-carousel-wrap .carousel-item-next .hero-slide-img,
-        .hero-carousel-wrap .carousel-item-prev .hero-slide-img {
-            animation: heroKenBurns 7s ease-out forwards;
+        .ec-hero-slide.active .ec-hero-img {
+            animation: heroFullKenBurns 14s ease-in-out infinite alternate;
         }
-        @keyframes heroKenBurns {
-            from { transform: scale(1); }
-            to   { transform: scale(1.07); }
+        @keyframes heroFullKenBurns {
+            from { transform: scale(1.02); }
+            to   { transform: scale(1.10); }
         }
-        .hero-carousel-wrap.carousel-fade .carousel-item { transition: opacity 1.2s ease-in-out; }
-        .hero-carousel-wrap.carousel-fade .active.carousel-item-start,
-        .hero-carousel-wrap.carousel-fade .active.carousel-item-end { transition: opacity 0s 1.2s; }
-        .hero-overlay {
+        .ec-hero-overlay {
             position: absolute;
             inset: 0;
             z-index: 2;
-            background: radial-gradient(circle at center, rgba(11, 11, 11, 0.52) 0%, rgba(11, 11, 11, 0.42) 65%, rgba(11, 11, 11, 0.58) 100%);
+            background:
+                radial-gradient(circle at center, rgba(9, 9, 11, 0.48) 0%, rgba(9, 9, 11, 0.72) 100%),
+                linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.35) 48%, rgba(9, 9, 11, 0.88) 100%);
             pointer-events: none;
         }
-        .hero-caption-box {
-            position: absolute;
-            top: 44%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 90%;
-            max-width: 780px;
+        .ec-hero-content {
+            position: relative;
             z-index: 3;
-            text-align: center;
+            max-width: 840px;
+            padding: 112px 18px 88px;
             color: #ffffff;
-            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
-            padding: 0 12px;
-            pointer-events: none;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+        }
+        .ec-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: #f3da7b;
+            background: rgba(15, 15, 17, 0.62);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .ec-hero-title {
+            font-size: clamp(2.15rem, 5.8vw, 4.1rem);
+            font-weight: 700;
+            line-height: 1.12;
+        }
+        .ec-gold-text {
+            background: linear-gradient(135deg, #f3da7b 0%, #d4af37 55%, #b58c24 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .ec-hero-subtitle {
+            max-width: 640px;
+            font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+            line-height: 1.65;
+            color: #f5f0e1;
+        }
+        .ec-hero-btn-primary {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8222 100%);
+            color: #09090b;
+            border: none;
+            text-shadow: none;
+            box-shadow: 0 10px 24px rgba(212, 175, 55, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .ec-hero-btn-primary:hover {
+            color: #09090b;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(212, 175, 55, 0.42);
+        }
+        .ec-hero-btn-outline {
+            background: rgba(15, 15, 17, 0.52);
+            color: #f5f0e1;
+            border: 1px solid rgba(243, 218, 123, 0.72);
+            text-shadow: none;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .ec-hero-btn-outline:hover {
+            background: rgba(212, 175, 55, 0.22);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .ec-hero-scroll {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            color: rgba(243, 218, 123, 0.9);
+            font-size: 1.65rem;
+            text-decoration: none;
+            animation: ecHeroBounce 2s infinite;
+        }
+        @keyframes ecHeroBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+            40% { transform: translate(-50%, -8px); }
+            60% { transform: translate(-50%, -4px); }
         }
         .hero-logo-badge {
-            width: 112px;
-            height: 112px;
+            width: 104px;
+            height: 104px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid rgba(212, 175, 55, 0.85);
+            border: 3px solid rgba(212, 175, 55, 0.9);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
             margin-bottom: 14px;
         }
         @media (prefers-reduced-motion: reduce) {
-            .hero-carousel-wrap .carousel-item.active .hero-slide-img,
-            .hero-carousel-wrap .carousel-item-next .hero-slide-img,
-            .hero-carousel-wrap .carousel-item-prev .hero-slide-img { animation: none; }
+            .ec-hero-slide.active .ec-hero-img,
+            .ec-hero-scroll { animation: none; }
         }
+
         .availability-form {
             position: relative;
             z-index: 10;
@@ -188,7 +273,7 @@
             color: #1c1c1c;
             border-radius: 16px;
             border: 1px solid rgba(212, 175, 55, 0.4);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
         }
         .availability-box h5 i { color: #d4af37; }
         .availability-box .custom-bg { color: #ffffff; font-weight: 600; }
@@ -367,31 +452,63 @@
             display: block;
         }
         @media (max-width: 991.98px) {
-            .hero-slide-img { height: 310px; }
-            .hero-logo-badge { width: 84px; height: 84px; }
-            .hero-caption-box { top: 50%; width: 92%; }
+            .hero-logo-badge { width: 82px; height: 82px; }
+            .ec-hero-content { padding: 96px 16px 76px; }
             .availability-form { margin-top: 20px; }
+        }
+        @media (max-width: 575.98px) {
+            .ec-hero-btn-primary,
+            .ec-hero-btn-outline {
+                width: 100%;
+                max-width: 300px;
+            }
         }
     </style>
 </head>
 <body>
     <div id="site-header"></div>
 
-    <!-- Hero Carousel (Logo Only + Tagline) -->
-    <div class="container px-3 px-md-4 mt-3">
-        <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel-wrap">
-            <div class="carousel-inner" id="heroCarouselInner"></div>
-            <div class="hero-overlay"></div>
-            <div class="hero-caption-box">
-                <img src="./images/ec_logo.png" alt="Hotel Logo" class="hero-logo-badge"
-                     onerror="this.onerror=null;this.src='./images/ec_logo_2.png';">
-                <p class="mb-0 small fs-6 mx-auto" id="heroTagline" style="max-width: 640px; color: #f5f0e1;"></p>
+    <!-- Full-Screen Image Hero -->
+    <section class="ec-hero-fullscreen" id="home" aria-label="E & C Hotel Hero">
+        <div class="ec-hero-slides" id="heroSlidesInner" aria-hidden="true"></div>
+        <div class="ec-hero-overlay" aria-hidden="true"></div>
+
+        <div class="container ec-hero-content text-center">
+            <img src="./images/ec_logo.png" alt="E & C Hotel Logo" class="hero-logo-badge"
+                 onerror="this.onerror=null;this.src='./images/ec_logo_2.png';">
+
+            <div class="mb-3">
+                <span class="ec-hero-badge">
+                    <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                    Airport Road, Brgy. 47 Bengcag, Laoag City
+                </span>
+            </div>
+
+            <h1 class="ec-hero-title h-font mb-3">
+                Experience True <span class="ec-gold-text">Ilocano Hospitality</span>
+            </h1>
+
+            <p class="ec-hero-subtitle mx-auto mb-4" id="heroTagline">
+                Comfortable, pet-friendly stays inclusive of breakfast, Function Hall, free parking, and airport transfer.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="rooms.html" class="btn ec-hero-btn-primary rounded-pill px-4 py-2 fw-semibold">
+                    <i class="bi bi-door-open me-1"></i> Explore Rooms
+                </a>
+                <a href="contact.html" class="btn ec-hero-btn-outline rounded-pill px-4 py-2 fw-semibold">
+                    <i class="bi bi-calendar-check me-1"></i> Book / Inquire Now
+                </a>
             </div>
         </div>
-    </div>
+
+        <a href="#availability-section" class="ec-hero-scroll" aria-label="Scroll to room search">
+            <i class="bi bi-chevron-down"></i>
+        </a>
+    </section>
 
     <!-- Find Your Ideal Room Bar -->
-    <div class="container px-3 px-md-4 availability-form">
+    <div class="container px-3 px-md-4 availability-form" id="availability-section">
         <div class="availability-box p-4">
             <h5 class="mb-3 fw-bold h-font d-flex align-items-center">
                 <i class="bi bi-calendar-week me-2"></i>Find Your Ideal Room
@@ -541,22 +658,33 @@
             renderHeader('index.html');
             renderFooter();
 
-            document.getElementById('heroTagline').textContent = S.hotel.tagline;
-            document.getElementById('heroCarouselInner').innerHTML = S.carousel.map((slide, idx) => `
-                <div class="carousel-item ${idx === 0 ? 'active' : ''}">
+            if (S.hotel && S.hotel.tagline) {
+                document.getElementById('heroTagline').textContent = S.hotel.tagline;
+            }
+
+            const slides = Array.isArray(S.carousel) && S.carousel.length
+                ? S.carousel
+                : [{ src: 'images/carousel/1.jpg', alt: 'E & C Hotel', fallback: S.defaultRoomImg }];
+
+            document.getElementById('heroSlidesInner').innerHTML = slides.map((slide, idx) => `
+                <div class="ec-hero-slide ${idx === 0 ? 'active' : ''}">
                     <img src="${escapeHtml(slide.src)}"
-                         class="hero-slide-img"
+                         class="ec-hero-img"
                          alt="${escapeHtml(slide.alt)}"
                          ${idx === 0 ? 'fetchpriority="high"' : 'loading="eager"'}
                          onerror="this.onerror=null;this.src='${escapeHtml(slide.fallback || S.defaultRoomImg)}';">
                 </div>
             `).join('');
 
-            const heroEl = document.getElementById('heroCarousel');
-            if (heroEl && typeof bootstrap !== 'undefined' && S.carousel.length > 1) {
-                bootstrap.Carousel.getOrCreateInstance(heroEl, {
-                    interval: 5000, ride: 'carousel', pause: false, wrap: true
-                }).cycle();
+            const heroSlideEls = document.querySelectorAll('#heroSlidesInner .ec-hero-slide');
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (heroSlideEls.length > 1 && !prefersReduced) {
+                let currentSlide = 0;
+                setInterval(() => {
+                    heroSlideEls[currentSlide].classList.remove('active');
+                    currentSlide = (currentSlide + 1) % heroSlideEls.length;
+                    heroSlideEls[currentSlide].classList.add('active');
+                }, 5500);
             }
 
             const inEl = document.getElementById('idx_check_in');
