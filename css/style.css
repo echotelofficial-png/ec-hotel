@@ -374,3 +374,62 @@
         border-radius: 16px;
     }
 }
+/* =========================================================
+   HERO SUBTLE FADE-IN & SCROLL PARALLAX
+   ========================================================= */
+@keyframes ecHeroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Staggered entrance animation sa hero elements */
+.ec-hero-content .hero-logo-badge,
+.ec-hero-content .ec-hero-badge,
+.ec-hero-content .ec-hero-title,
+.ec-hero-content .ec-hero-subtitle,
+.ec-hero-content .ec-hero-btn-primary,
+.ec-hero-content .ec-hero-btn-outline,
+.ec-hero-content .ec-hero-glass-dock {
+    opacity: 0;
+    animation: ecHeroFadeUp 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: opacity, transform;
+}
+
+.ec-hero-content .hero-logo-badge     { animation-delay: 0.08s; }
+.ec-hero-content .ec-hero-badge       { animation-delay: 0.18s; }
+.ec-hero-content .ec-hero-title       { animation-delay: 0.28s; }
+.ec-hero-content .ec-hero-subtitle    { animation-delay: 0.38s; }
+.ec-hero-content .ec-hero-btn-primary { animation-delay: 0.48s; }
+.ec-hero-content .ec-hero-btn-outline { animation-delay: 0.54s; }
+.ec-hero-content .ec-hero-glass-dock  { animation-delay: 0.64s; }
+
+/* Parallax wrapper preparation */
+.ec-hero-slides {
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+}
+
+.ec-hero-content {
+    will-change: transform, opacity;
+}
+
+/* Igalang ang Reduce Motion setting ng user/device */
+@media (prefers-reduced-motion: reduce) {
+    .ec-hero-content .hero-logo-badge,
+    .ec-hero-content .ec-hero-badge,
+    .ec-hero-content .ec-hero-title,
+    .ec-hero-content .ec-hero-subtitle,
+    .ec-hero-content .ec-hero-btn-primary,
+    .ec-hero-content .ec-hero-btn-outline,
+    .ec-hero-content .ec-hero-glass-dock {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}

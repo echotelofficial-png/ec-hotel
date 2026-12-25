@@ -1816,3 +1816,37 @@ document.addEventListener('DOMContentLoaded', () => {
         slides[currentSlide].classList.add('active');
     }, 6000);
 });
+// ===== HERO SCROLL PARALLAX & SUBTLE FADE =====
+(function () {
+    const hero = document.getElementById('home');
+    const slidesWrap = document.getElementById('heroSlidesInner');
+    const heroContent = document.querySelector('#home .ec-hero-content');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!hero || !slidesWrap || prefersReduced) return;
+
+    let ticking = false;
+    function updateHeroParallax() {
+        const scrollY = window.scrollY || window.pageYOffset;
+        const heroHeight = hero.offsetHeight || window.innerHeight;
+
+        if (scrollY <= heroHeight) {
+            const bgOffset = scrollY * 0.28; // banayad na parallax sa background
+            slidesWrap.style.transform = `translate3d(0, ${bgOffset}px, 0)`;
+
+            if (heroContent) {
+                const progress = Math.min(scrollY / (heroHeight * 0.85), 1);
+                heroContent.style.opacity = String(1 - progress * 0.72);
+                heroContent.style.transform = `translate3d(0, ${scrollY * 0.12}px, 0)`;
+            }
+        }
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(updateHeroParallax);
+            ticking = true;
+        }
+    }, { passive: true });
+})();
