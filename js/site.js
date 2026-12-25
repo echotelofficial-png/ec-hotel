@@ -141,7 +141,7 @@
             { src: 'images/carousel/4.jpg', fallback: 'images/rooms/5.jpg', alt: 'Cozy Dining Area' }
         ],
 
-        // Featured Venue Showcase (Function Hall — auto-detects extra interior/setup photos when saved)
+        // Featured Venue Showcase
         featuredVenues: [
             {
                 id: 'function-hall',
@@ -196,7 +196,7 @@
             }
         ],
 
-        // 11 Active Inclusions / Amenities (Bootstrap Icons)
+        // 11 Active Inclusions / Amenities
         facilities: [
             { id: 1,  name: 'Breakfast',            bi_icon: 'bi-cup-hot-fill',     icon_url: 'images/features/dining.svg',    description: 'Complimentary breakfast included with every room stay to start your day right.' },
             { id: 2,  name: 'Airport Transfer',     bi_icon: 'bi-airplane-fill',    icon_url: 'images/features/star-fill.svg', description: 'Convenient airport transfer service just minutes away from Laoag International Airport.' },
@@ -350,7 +350,7 @@
         ]
     };
 
-    // Global Contrast, Split Dynamic Island Navbar, Floating FAB, FAQ, Gallery & Scroll-Reveal Styles
+    // Global Contrast, Editorial Frosted Glass Navbar + Slim Top Bar + Mobile Offcanvas Drawer, FAB, FAQ, Gallery & Scroll-Reveal Styles
     function injectGlobalStyles() {
         if (document.getElementById('ec-global-ui-styles')) return;
         const st = document.createElement('style');
@@ -376,220 +376,363 @@
                 color: #e8cc6b !important;
             }
 
-            /* 3-Part Split Dynamic Island Header */
-            .ec-split-header {
-                position: sticky !important;
-                top: 14px !important;
-                z-index: 1040 !important;
-                padding: 0;
-                margin-bottom: 12px;
-                pointer-events: none;
+            /* === 1. SLIM HOSPITALITY TOP BAR (DESKTOP) === */
+            .ec-topbar {
+                background-color: #070709;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+                color: rgba(245, 240, 225, 0.8);
+                font-size: 0.76rem;
+                padding: 7px 0;
             }
-            .ec-split-bar {
+            .ec-topbar-inner {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                gap: 14px;
-                width: 100%;
+                gap: 16px;
             }
-            .ec-logo-medallion,
-            .ec-center-island,
-            .ec-action-island,
-            .ec-mobile-island {
-                pointer-events: auto;
-                background: rgba(15, 15, 17, 0.86);
-                backdrop-filter: blur(16px);
-                -webkit-backdrop-filter: blur(16px);
-                border: 1px solid rgba(212, 175, 55, 0.42);
-                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
-                transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            .ec-topbar-group {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                flex-wrap: wrap;
             }
-            .ec-split-header.is-scrolled .ec-logo-medallion,
-            .ec-split-header.is-scrolled .ec-center-island,
-            .ec-split-header.is-scrolled .ec-action-island {
-                background: rgba(11, 11, 13, 0.94);
-                border-color: rgba(212, 175, 55, 0.62);
-                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
-            }
-            html[data-theme="light"] .ec-logo-medallion,
-            html[data-theme="light"] .ec-center-island,
-            html[data-theme="light"] .ec-action-island,
-            html[data-theme="light"] .ec-mobile-island {
-                background: rgba(255, 253, 248, 0.9);
-                border-color: rgba(181, 141, 34, 0.42);
-                box-shadow: 0 10px 26px rgba(32, 24, 8, 0.12);
-            }
-            html[data-theme="light"] .ec-split-header.is-scrolled .ec-logo-medallion,
-            html[data-theme="light"] .ec-split-header.is-scrolled .ec-center-island,
-            html[data-theme="light"] .ec-split-header.is-scrolled .ec-action-island {
-                background: rgba(255, 253, 248, 0.97);
-                border-color: rgba(181, 141, 34, 0.62);
-                box-shadow: 0 14px 32px rgba(32, 24, 8, 0.18);
-            }
-
-            /* 1. Detached Circular Logo Medallion */
-            .ec-logo-medallion {
-                width: 58px;
-                height: 58px;
-                border-radius: 50%;
-                padding: 4px;
+            .ec-topbar-item {
                 display: inline-flex;
                 align-items: center;
-                justify-content: center;
-                flex-shrink: 0;
+                gap: 6px;
+                white-space: nowrap;
+            }
+            .ec-topbar-item i {
+                color: #d4af37;
+                font-size: 0.82rem;
+            }
+            .ec-topbar a {
+                color: #f5f0e1;
                 text-decoration: none;
+                font-weight: 500;
+                transition: color 0.18s ease;
             }
-            .ec-logo-medallion:hover {
-                transform: translateY(-2px) scale(1.04);
-                border-color: #e8cc6b;
-                box-shadow: 0 12px 30px rgba(212, 175, 55, 0.25);
+            .ec-topbar a:hover {
+                color: #f3da7b;
             }
-            .ec-logo-medallion img {
+            .ec-topbar-sep {
+                opacity: 0.35;
+                color: #d4af37;
+            }
+            .ec-topbar-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                color: #e8cc6b;
+                font-weight: 500;
+            }
+            html[data-theme="light"] .ec-topbar {
+                background-color: #efe7d4;
+                border-bottom-color: rgba(181, 141, 34, 0.28);
+                color: #4a402a;
+            }
+            html[data-theme="light"] .ec-topbar a { color: #241e10; }
+            html[data-theme="light"] .ec-topbar a:hover { color: #8c6a14; }
+            html[data-theme="light"] .ec-topbar-item i,
+            html[data-theme="light"] .ec-topbar-pill { color: #7c5e12; }
+
+            /* === 2. FULL-WIDTH FROSTED GLASS EDITORIAL NAVBAR === */
+            .ec-ed-header {
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 1030 !important;
                 width: 100%;
-                height: 100%;
-                border-radius: 50%;
-                object-fit: cover;
-                display: block;
+                background: rgba(11, 11, 14, 0.84);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+                transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, padding 0.25s ease;
+                padding: 12px 0;
+            }
+            .ec-ed-header.is-scrolled {
+                background: rgba(9, 9, 12, 0.94);
+                border-bottom-color: rgba(212, 175, 55, 0.48);
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+                padding: 8px 0;
+            }
+            html[data-theme="light"] .ec-ed-header {
+                background: rgba(252, 248, 240, 0.88);
+                border-bottom-color: rgba(181, 141, 34, 0.28);
+            }
+            html[data-theme="light"] .ec-ed-header.is-scrolled {
+                background: rgba(255, 252, 246, 0.96);
+                border-bottom-color: rgba(181, 141, 34, 0.48);
+                box-shadow: 0 10px 26px rgba(45, 34, 10, 0.1);
             }
 
-            /* 2. Compact Center Navigation Island */
-            .ec-center-island {
-                border-radius: 999px;
-                padding: 6px 8px;
+            .ec-ed-bar {
+                display: flex;
                 align-items: center;
-                justify-content: center;
+                justify-content: space-between;
+                gap: 16px;
             }
-            .ec-island-links {
+
+            /* Brand: Circular Logo + Luxury Wordmark */
+            .ec-ed-brand {
+                display: inline-flex;
+                align-items: center;
+                gap: 11px;
+                text-decoration: none;
+                flex-shrink: 0;
+            }
+            .ec-ed-brand-logo {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid rgba(212, 175, 55, 0.85);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+                transition: width 0.25s ease, height 0.25s ease, transform 0.2s ease;
+            }
+            .ec-ed-header.is-scrolled .ec-ed-brand-logo {
+                width: 38px;
+                height: 38px;
+            }
+            .ec-ed-brand:hover .ec-ed-brand-logo {
+                transform: scale(1.04);
+            }
+            .ec-ed-brand-text {
+                display: flex;
+                flex-direction: column;
+                line-height: 1.08;
+            }
+            .ec-ed-brand-name {
+                font-family: 'Playfair Display', Georgia, serif;
+                font-size: 1.08rem;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #f8f2e2;
+            }
+            .ec-ed-brand-loc {
+                font-family: 'Poppins', sans-serif;
+                font-size: 0.62rem;
+                font-weight: 600;
+                letter-spacing: 0.24em;
+                text-transform: uppercase;
+                color: #d4af37;
+                margin-top: 2px;
+            }
+            html[data-theme="light"] .ec-ed-brand-name { color: #19150c; }
+            html[data-theme="light"] .ec-ed-brand-loc { color: #8c6a14; }
+
+            /* Center Editorial Nav Links with Gold Underline */
+            .ec-ed-links {
                 list-style: none;
                 display: flex;
                 align-items: center;
-                gap: 4px;
+                gap: 26px;
                 margin: 0;
                 padding: 0;
             }
-            .ec-island-link {
+            .ec-ed-link {
+                position: relative;
                 display: inline-block;
-                padding: 8px 16px;
-                border-radius: 999px;
-                font-size: 0.9rem;
+                padding: 6px 2px;
+                font-size: 0.88rem;
                 font-weight: 500;
-                white-space: nowrap;
+                letter-spacing: 0.02em;
+                color: rgba(245, 240, 225, 0.86);
                 text-decoration: none;
-                color: #f3ede0;
-                transition: background-color 0.2s ease, color 0.2s ease;
+                white-space: nowrap;
+                transition: color 0.2s ease;
             }
-            .ec-island-link:hover {
-                color: #e8cc6b;
-                background-color: rgba(212, 175, 55, 0.12);
+            .ec-ed-link::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: 2px;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #f3da7b 0%, #d4af37 100%);
+                transform: scaleX(0);
+                transform-origin: center;
+                transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
             }
-            .ec-island-link.active {
-                color: #e8cc6b;
+            .ec-ed-link:hover,
+            .ec-ed-link.active {
+                color: #f3da7b;
+            }
+            .ec-ed-link.active {
                 font-weight: 600;
-                background-color: rgba(212, 175, 55, 0.22);
-                box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35);
             }
-            html[data-theme="light"] .ec-island-link { color: #241f14; }
-            html[data-theme="light"] .ec-island-link:hover {
-                color: #7c5e12;
-                background-color: rgba(212, 175, 55, 0.14);
+            .ec-ed-link:hover::after,
+            .ec-ed-link.active::after {
+                transform: scaleX(1);
             }
-            html[data-theme="light"] .ec-island-link.active {
-                color: #6b4e0b;
-                background-color: rgba(212, 175, 55, 0.24);
-                box-shadow: inset 0 0 0 1px rgba(181, 141, 34, 0.4);
+            html[data-theme="light"] .ec-ed-link { color: #2c2618; }
+            html[data-theme="light"] .ec-ed-link:hover,
+            html[data-theme="light"] .ec-ed-link.active { color: #7c5e12; }
+            html[data-theme="light"] .ec-ed-link::after {
+                background: linear-gradient(90deg, #b58c24 0%, #7c5e12 100%);
             }
 
-            /* 3. Right Floating Action Pill */
-            .ec-action-island {
-                border-radius: 999px;
-                padding: 6px 8px;
+            /* Right Utilities & CTA */
+            .ec-ed-actions {
                 display: inline-flex;
                 align-items: center;
                 gap: 8px;
                 flex-shrink: 0;
             }
-            .ec-btn-theme {
-                border-radius: 999px;
-                padding: 7px 14px;
-                font-size: 0.85rem;
-                font-weight: 500;
-                white-space: nowrap;
-                background: transparent;
-                color: #e8cc6b;
-                border: 1px solid rgba(212, 175, 55, 0.52);
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                transition: all 0.2s ease;
-            }
-            .ec-btn-theme:hover {
-                background: rgba(212, 175, 55, 0.18);
-                color: #fff0b3;
-                border-color: #e8cc6b;
-            }
-            html[data-theme="light"] .ec-btn-theme {
-                color: #5c450d;
-                border-color: rgba(160, 122, 24, 0.5);
-            }
-            html[data-theme="light"] .ec-btn-theme:hover {
-                background: rgba(212, 175, 55, 0.2);
-                color: #141414;
-            }
-            .ec-btn-inquire {
-                border-radius: 999px;
-                padding: 7px 18px;
-                font-size: 0.85rem;
-                font-weight: 600;
-                white-space: nowrap;
-                background: linear-gradient(135deg, #e2c25f 0%, #c9a12e 100%);
-                color: #111111 !important;
-                border: 1px solid rgba(232, 204, 107, 0.7);
-                transition: all 0.2s ease;
-            }
-            .ec-btn-inquire:hover {
-                filter: brightness(1.08);
-                transform: translateY(-1px);
-                color: #000000 !important;
-            }
-            .ec-mobile-toggler {
+            .ec-ed-icon-btn {
                 width: 38px;
                 height: 38px;
                 border-radius: 50%;
-                border: 1px solid rgba(212, 175, 55, 0.5);
-                background: rgba(212, 175, 55, 0.12);
+                border: 1px solid rgba(212, 175, 55, 0.45);
+                background: rgba(212, 175, 55, 0.08);
                 color: #e8cc6b;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 1.25rem;
+                font-size: 0.98rem;
+                text-decoration: none;
                 padding: 0;
-                transition: all 0.2s ease;
+                transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, color 0.2s ease;
             }
-            .ec-mobile-toggler:hover { background: rgba(212, 175, 55, 0.25); }
-            html[data-theme="light"] .ec-mobile-toggler {
-                color: #5c450d;
-                background: rgba(212, 175, 55, 0.16);
-                border-color: rgba(160, 122, 24, 0.45);
+            .ec-ed-icon-btn:hover {
+                background: rgba(212, 175, 55, 0.2);
+                border-color: #f3da7b;
+                color: #fff2be;
+                transform: translateY(-1px);
+            }
+            html[data-theme="light"] .ec-ed-icon-btn {
+                color: #6b4e0b;
+                background: rgba(212, 175, 55, 0.12);
+                border-color: rgba(160, 122, 24, 0.42);
+            }
+            html[data-theme="light"] .ec-ed-icon-btn:hover {
+                background: rgba(212, 175, 55, 0.24);
+                color: #141414;
+            }
+            .ec-ed-cta {
+                border-radius: 999px;
+                padding: 8px 18px;
+                font-size: 0.84rem;
+                font-weight: 600;
+                letter-spacing: 0.02em;
+                white-space: nowrap;
+                background: linear-gradient(135deg, #e8cc6b 0%, #c9a12e 100%);
+                color: #0e0e10 !important;
+                border: 1px solid rgba(243, 218, 123, 0.72);
+                box-shadow: 0 6px 18px rgba(212, 175, 55, 0.24);
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+            }
+            .ec-ed-cta:hover {
+                filter: brightness(1.06);
+                transform: translateY(-1px);
+                box-shadow: 0 10px 22px rgba(212, 175, 55, 0.34);
+                color: #000000 !important;
             }
 
-            /* Mobile Dropdown Island */
-            .ec-mobile-island {
-                border-radius: 22px;
-                padding: 10px;
+            /* === 3. MOBILE SLIDE-OUT OFFCANVAS DRAWER === */
+            .ec-mobile-drawer {
+                width: min(320px, 86vw) !important;
+                background: #0d0d10 !important;
+                color: #f5f0e1 !important;
+                border-left: 1px solid rgba(212, 175, 55, 0.38) !important;
             }
-            .ec-mobile-links {
+            html[data-theme="light"] .ec-mobile-drawer {
+                background: #faf6ec !important;
+                color: #1c180e !important;
+                border-left-color: rgba(181, 141, 34, 0.4) !important;
+            }
+            .ec-drawer-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 16px 20px;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+            }
+            .ec-drawer-close {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                border: 1px solid rgba(212, 175, 55, 0.45);
+                background: rgba(212, 175, 55, 0.1);
+                color: #e8cc6b;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.95rem;
+                cursor: pointer;
+            }
+            html[data-theme="light"] .ec-drawer-close {
+                color: #6b4e0b;
+                background: rgba(212, 175, 55, 0.15);
+            }
+            .ec-drawer-nav {
                 list-style: none;
                 margin: 0;
-                padding: 0;
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 6px;
+                padding: 8px 0;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
             }
-            .ec-mobile-links .ec-island-link {
-                width: 100%;
-                text-align: center;
-                padding: 10px 12px;
+            .ec-drawer-link {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 14px;
+                border-radius: 12px;
+                text-decoration: none;
+                font-size: 0.96rem;
+                font-weight: 500;
+                color: #f5f0e1;
+                border-left: 3px solid transparent;
+                transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
             }
+            .ec-drawer-link:hover {
+                background: rgba(212, 175, 55, 0.12);
+                color: #f3da7b;
+            }
+            .ec-drawer-link.active {
+                background: rgba(212, 175, 55, 0.18);
+                color: #f3da7b;
+                font-weight: 600;
+                border-left-color: #d4af37;
+            }
+            html[data-theme="light"] .ec-drawer-link { color: #241e10; }
+            html[data-theme="light"] .ec-drawer-link:hover,
+            html[data-theme="light"] .ec-drawer-link.active {
+                background: rgba(212, 175, 55, 0.18);
+                color: #6b4e0b;
+            }
+            .ec-drawer-footer {
+                margin-top: auto;
+                padding-top: 16px;
+                border-top: 1px solid rgba(212, 175, 55, 0.24);
+            }
+            .ec-drawer-call {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 9px 12px;
+                border-radius: 12px;
+                text-decoration: none;
+                font-size: 0.84rem;
+                font-weight: 500;
+                color: #f5f0e1;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(212, 175, 55, 0.26);
+                margin-bottom: 8px;
+            }
+            .ec-drawer-call i { color: #e8cc6b; }
+            html[data-theme="light"] .ec-drawer-call {
+                color: #1c180e;
+                background: #ffffff;
+                border-color: rgba(181, 141, 34, 0.32);
+            }
+            html[data-theme="light"] .ec-drawer-call i { color: #7c5e12; }
 
             /* === MULTI-PHOTO GALLERY CONTROLS (ROOMS & FUNCTION HALL) === */
             .ec-gal-nav {
@@ -691,7 +834,7 @@
                 position: fixed;
                 right: 22px;
                 bottom: 22px;
-                z-index: 1055;
+                z-index: 1035;
                 display: flex;
                 flex-direction: column;
                 align-items: flex-end;
@@ -936,23 +1079,18 @@
             }
 
             @media (max-width: 1199.98px) {
-                .ec-island-link { padding: 7px 12px; font-size: 0.85rem; }
-                .ec-btn-theme { padding: 7px 12px; }
-                .ec-btn-inquire { padding: 7px 14px; }
-            }
-            @media (max-width: 991.98px) {
-                .ec-logo-medallion { width: 52px; height: 52px; }
-                .ec-split-header { top: 10px !important; }
+                .ec-ed-links { gap: 18px; }
+                .ec-ed-link { font-size: 0.84rem; }
             }
             @media (max-width: 575.98px) {
+                .ec-ed-header { padding: 10px 0; }
+                .ec-ed-brand-logo { width: 38px; height: 38px; }
+                .ec-ed-brand-name { font-size: 0.96rem; }
+                .ec-ed-brand-loc { font-size: 0.56rem; letter-spacing: 0.18em; }
+                .ec-ed-cta { padding: 7px 13px; font-size: 0.78rem; }
                 #ec-quick-fab { right: 14px; bottom: 16px; }
                 .ec-fab-trigger { height: 48px; padding: 0 16px 0 14px; font-size: 0.82rem; }
                 .ec-gal-thumb { width: 78px; height: 54px; }
-            }
-            @media (max-width: 440px) {
-                .ec-theme-label { display: none; }
-                .ec-btn-theme { padding: 7px 10px; }
-                .ec-btn-inquire { padding: 7px 12px; font-size: 0.8rem; }
             }
         `;
         document.head.appendChild(st);
@@ -1111,9 +1249,11 @@
         const btn = document.getElementById('adsThemeToggleBtn');
         if (btn) {
             btn.innerHTML = t === 'dark'
-                ? '<i class="bi bi-sun-fill" aria-hidden="true"></i><span class="ec-theme-label">Light</span>'
-                : '<i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span class="ec-theme-label">Dark</span>';
-            btn.setAttribute('aria-label', t === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+                ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+                : '<i class="bi bi-moon-stars-fill" aria-hidden="true"></i>';
+            const title = t === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+            btn.setAttribute('aria-label', title);
+            btn.setAttribute('title', title);
         }
     }
 
@@ -1121,11 +1261,19 @@
         const target = document.getElementById('site-header');
         if (!target) return;
 
+        const h = EC_SITE.hotel;
         const isRooms = (activePage === 'rooms.html' || activePage === 'room_details.html');
         const currentTheme = getTheme();
-        const themeLabel = currentTheme === 'dark'
-            ? '<i class="bi bi-sun-fill" aria-hidden="true"></i><span class="ec-theme-label">Light</span>'
-            : '<i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span class="ec-theme-label">Dark</span>';
+        const themeIcon = currentTheme === 'dark'
+            ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+            : '<i class="bi bi-moon-stars-fill" aria-hidden="true"></i>';
+        const themeTitle = currentTheme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+
+        const phone1 = h.phones[0] || '0947-470-2028';
+        const phone2 = h.phones[1] || '0917-555-1238';
+        const clean1 = phone1.replace(/[^0-9+]/g, '');
+        const clean2 = phone2.replace(/[^0-9+]/g, '');
+        const messengerHref = (h.messengerUrl || '').trim();
 
         const navItems = [
             { href: 'index.html',        label: 'Home',         active: activePage === 'index.html' },
@@ -1136,9 +1284,18 @@
             { href: 'testimonials.html', label: 'Testimonials', active: activePage === 'testimonials.html' }
         ];
 
-        const navLinksHtml = navItems.map(item => `
+        const desktopLinksHtml = navItems.map(item => `
             <li>
-                <a class="ec-island-link ${item.active ? 'active' : ''}" href="${item.href}">${item.label}</a>
+                <a class="ec-ed-link ${item.active ? 'active' : ''}" href="${item.href}">${item.label}</a>
+            </li>
+        `).join('');
+
+        const drawerLinksHtml = navItems.map(item => `
+            <li>
+                <a class="ec-drawer-link ${item.active ? 'active' : ''}" href="${item.href}">
+                    <span>${item.label}</span>
+                    <i class="bi bi-chevron-right small opacity-50" aria-hidden="true"></i>
+                </a>
             </li>
         `).join('');
 
@@ -1146,45 +1303,125 @@
         document.body.style.overflowX = 'clip';
 
         target.outerHTML = `
-        <header id="site-header" class="ec-split-header">
+        <!-- 1. Slim Hospitality Top Utility Bar (Desktop) -->
+        <div class="ec-topbar d-none d-lg-block">
             <div class="container px-3 px-md-4">
-                <div class="ec-split-bar">
-                    <!-- 1. Hiwalay na Circular Logo Medallion -->
-                    <a class="ec-logo-medallion" href="index.html" aria-label="Home">
-                        <img src="${EC_SITE.hotel.logo}" alt="Hotel Logo"
-                             onerror="this.onerror=null;this.src='${EC_SITE.hotel.logoFallback}';">
+                <div class="ec-topbar-inner">
+                    <div class="ec-topbar-group">
+                        <span class="ec-topbar-item">
+                            <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                            Airport Road, Brgy. 47 Bengcag, Laoag City
+                        </span>
+                        <span class="ec-topbar-sep">|</span>
+                        <span class="ec-topbar-item">
+                            <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                            ${formatPhoneLinks()}
+                        </span>
+                    </div>
+                    <div class="ec-topbar-group">
+                        <span class="ec-topbar-pill"><i class="bi bi-cup-hot-fill" aria-hidden="true"></i> Free Breakfast</span>
+                        <span class="ec-topbar-sep">&bull;</span>
+                        <span class="ec-topbar-pill"><i class="bi bi-heart-fill" aria-hidden="true"></i> Pet-Friendly</span>
+                        <span class="ec-topbar-sep">&bull;</span>
+                        <span class="ec-topbar-pill"><i class="bi bi-airplane-fill" aria-hidden="true"></i> Airport Transfer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Full-Width Sticky Frosted Glass Editorial Navbar -->
+        <header id="site-header" class="ec-ed-header">
+            <div class="container px-3 px-md-4">
+                <div class="ec-ed-bar">
+                    <!-- Left: Logo + Wordmark -->
+                    <a class="ec-ed-brand" href="index.html" aria-label="E & C Hotel Home">
+                        <img src="${h.logo}" alt="E & C Hotel Logo" class="ec-ed-brand-logo"
+                             onerror="this.onerror=null;this.src='${h.logoFallback}';">
+                        <span class="ec-ed-brand-text">
+                            <span class="ec-ed-brand-name">E &amp; C Hotel</span>
+                            <span class="ec-ed-brand-loc">Laoag City</span>
+                        </span>
                     </a>
 
-                    <!-- 2. Compact Center Dynamic Island (Desktop Navigation) -->
-                    <nav class="ec-center-island d-none d-lg-flex" aria-label="Main Navigation">
-                        <ul class="ec-island-links">${navLinksHtml}</ul>
+                    <!-- Center: Editorial Links -->
+                    <nav class="d-none d-lg-block" aria-label="Main Navigation">
+                        <ul class="ec-ed-links">${desktopLinksHtml}</ul>
                     </nav>
 
-                    <!-- 3. Right Floating Action Pill -->
-                    <div class="ec-action-island">
-                        <button type="button" id="adsThemeToggleBtn" class="btn ec-btn-theme shadow-none">
-                            ${themeLabel}
-                        </button>
-                        <a href="contact.html" class="btn ec-btn-inquire shadow-none">
-                            Inquire Now
+                    <!-- Right: Utilities + CTA + Mobile Drawer Trigger -->
+                    <div class="ec-ed-actions">
+                        <a href="tel:${escapeHtml(clean1)}" class="ec-ed-icon-btn d-none d-sm-inline-flex"
+                           aria-label="Call Front Desk" title="Call ${escapeHtml(phone1)}">
+                            <i class="bi bi-telephone-fill" aria-hidden="true"></i>
                         </a>
-                        <button class="ec-mobile-toggler d-lg-none" type="button"
-                                data-bs-toggle="collapse" data-bs-target="#ecMobileNavMenu"
-                                aria-controls="ecMobileNavMenu" aria-expanded="false"
-                                aria-label="Toggle navigation">
-                            <i class="bi bi-list" aria-hidden="true"></i>
+                        <button type="button" id="adsThemeToggleBtn" class="ec-ed-icon-btn"
+                                aria-label="${escapeHtml(themeTitle)}" title="${escapeHtml(themeTitle)}">
+                            ${themeIcon}
+                        </button>
+                        <a href="contact.html" class="ec-ed-cta">
+                            <i class="bi bi-calendar-check d-none d-sm-inline" aria-hidden="true"></i>
+                            <span>Book / Inquire</span>
+                        </a>
+                        <button type="button" class="ec-ed-icon-btn d-lg-none"
+                                data-bs-toggle="offcanvas" data-bs-target="#ecMobileDrawer"
+                                aria-controls="ecMobileDrawer" aria-label="Open menu">
+                            <i class="bi bi-list fs-5" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
+            </div>
+        </header>
 
-                <!-- Mobile Dropdown Island -->
-                <div class="collapse d-lg-none" id="ecMobileNavMenu">
-                    <nav class="ec-mobile-island mt-2" aria-label="Mobile Navigation">
-                        <ul class="ec-mobile-links">${navLinksHtml}</ul>
-                    </nav>
+        <!-- 3. Mobile Slide-Out Offcanvas Drawer -->
+        <div class="offcanvas offcanvas-end ec-mobile-drawer" tabindex="-1" id="ecMobileDrawer" aria-labelledby="ecMobileDrawerLabel">
+            <div class="ec-drawer-head">
+                <a class="ec-ed-brand" href="index.html">
+                    <img src="${h.logo}" alt="E & C Hotel Logo" class="ec-ed-brand-logo" style="width:38px;height:38px;"
+                         onerror="this.onerror=null;this.src='${h.logoFallback}';">
+                    <span class="ec-ed-brand-text" id="ecMobileDrawerLabel">
+                        <span class="ec-ed-brand-name" style="font-size:0.98rem;">E &amp; C Hotel</span>
+                        <span class="ec-ed-brand-loc">Laoag City</span>
+                    </span>
+                </a>
+                <button type="button" class="ec-drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="offcanvas-body d-flex flex-column px-3 py-3">
+                <nav aria-label="Mobile Navigation">
+                    <ul class="ec-drawer-nav">${drawerLinksHtml}</ul>
+                </nav>
+
+                <div class="mt-3">
+                    <a href="contact.html" class="ec-ed-cta w-100 justify-content-center py-2">
+                        <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                        <span>Book / Inquire Now</span>
+                    </a>
+                </div>
+
+                <div class="ec-drawer-footer">
+                    <div class="small fw-semibold text-uppercase mb-2" style="letter-spacing:0.1em;color:#d4af37;font-size:0.7rem;">
+                        24/7 Front Desk
+                    </div>
+                    <a href="tel:${escapeHtml(clean1)}" class="ec-drawer-call">
+                        <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                        <span>Smart: ${escapeHtml(phone1)}</span>
+                    </a>
+                    <a href="tel:${escapeHtml(clean2)}" class="ec-drawer-call">
+                        <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                        <span>Globe: ${escapeHtml(phone2)}</span>
+                    </a>
+                    ${messengerHref ? `
+                        <a href="${escapeHtml(messengerHref)}" target="_blank" rel="noopener noreferrer" class="ec-drawer-call">
+                            <i class="bi bi-messenger" aria-hidden="true"></i>
+                            <span>Chat on Messenger</span>
+                        </a>` : ''}
+                    <p class="small opacity-75 mb-0 mt-2" style="font-size:0.74rem;line-height:1.45;">
+                        <i class="bi bi-geo-alt-fill me-1" style="color:#d4af37;" aria-hidden="true"></i>${escapeHtml(h.address)}
+                    </p>
                 </div>
             </div>
-        </header>`;
+        </div>`;
 
         const headerEl = document.getElementById('site-header');
         const toggleBtn = document.getElementById('adsThemeToggleBtn');
@@ -1197,7 +1434,7 @@
 
         if (headerEl) {
             const onScroll = function () {
-                headerEl.classList.toggle('is-scrolled', window.scrollY > 20);
+                headerEl.classList.toggle('is-scrolled', window.scrollY > 36);
             };
             window.addEventListener('scroll', onScroll, { passive: true });
             onScroll();
@@ -1230,7 +1467,6 @@
             <div class="container">
                 <div class="row g-4">
                     <div class="col-lg-5 col-md-12">
-                        <!-- Logo Only sa Footer -->
                         <div class="mb-3 d-flex align-items-center">
                             <img src="${h.logo}" width="54" height="54"
                                  class="rounded-circle object-fit-cover border border-warning shadow-sm"
@@ -1743,7 +1979,7 @@
         const staggerMap = new Map();
 
         nodes.forEach(function (el) {
-            if (el.closest('#ec-immersive-loader, #site-header, #ec-quick-fab, .modal')) return;
+            if (el.closest('#ec-immersive-loader, #site-header, #ec-quick-fab, .modal, .offcanvas')) return;
 
             if (el.dataset.ecSrPrepared !== '1') {
                 el.dataset.ecSrPrepared = '1';
