@@ -110,7 +110,7 @@
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/theme.css">
-    <!-- Dedicated Split Hero + Trust Strip CSS (huli para siguradong hindi ma-override) -->
+    <!-- Dedicated Split Hero + Trust Strip CSS -->
     <link rel="stylesheet" href="css/hero.css">
 
     <style>
@@ -125,6 +125,7 @@
             width: 100%;
             height: 245px;
             object-fit: cover;
+            display: block;
         }
         .facility-chip-icon {
             font-size: 0.9rem;
@@ -300,11 +301,9 @@
         <div class="container px-3 px-md-4">
             <div class="row align-items-center g-4 g-lg-5 ec-hero-split-row">
 
-                <!-- LEFT COLUMN: Brand, Headline, CTAs & Glass Quick-Booking -->
+                <!-- LEFT COLUMN: Location Badge, Headline, CTAs & Glass Quick-Booking -->
                 <div class="col-lg-6 ec-hero-left">
-                    <div class="d-flex flex-wrap align-items-center gap-3 mb-3 ec-stagger" style="--delay: 0.05s;">
-                        <img src="./images/ec_logo.png" alt="E & C Hotel Logo" class="ec-split-logo"
-                             onerror="this.onerror=null;this.src='./images/ec_logo_2.png';">
+                    <div class="mb-3 ec-stagger" style="--delay: 0.05s;">
                         <span class="ec-split-badge">
                             <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
                             Airport Road, Brgy. 47 Bengcag, Laoag City
@@ -537,11 +536,12 @@
     <script src="js/hero.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const { escapeHtml, truncateText, formatMoney, formatPhoneLinks, getDirectionsUrls, renderStars, getRoomFacilities, renderFacIcon, renderHeader, renderFooter } = window.EC_UI;
+            const { escapeHtml, truncateText, formatMoney, formatPhoneLinks, getDirectionsUrls, renderStars, getRoomFacilities, renderFacIcon, renderRoomBadge, renderHeader, renderFooter } = window.EC_UI;
             const S = window.EC_SITE;
             const p = S.hotel.policies;
             const dirs = getDirectionsUrls();
             const messengerHref = (S.hotel.messengerUrl || '').trim();
+            const badgeHtmlFor = (room) => (typeof renderRoomBadge === 'function' ? renderRoomBadge(room) : '');
 
             renderHeader('index.html');
             renderFooter();
@@ -581,12 +581,16 @@
 
             document.getElementById('homeRoomsGrid').innerHTML = S.rooms.map(room => {
                 const facs = getRoomFacilities(room).slice(0, 5);
+                const featuredClass = room.badge ? 'is-featured-room' : '';
                 return `
                 <div class="col-lg-6 col-md-6">
-                    <div class="card home-room-card h-100 shadow-sm pop">
-                        <img src="${escapeHtml(room.image_url)}" class="home-room-img" loading="lazy"
-                             alt="${escapeHtml(room.name)}"
-                             onerror="this.onerror=null;this.src='${escapeHtml(S.defaultRoomImg)}';">
+                    <div class="card home-room-card ${featuredClass} h-100 shadow-sm pop">
+                        <div class="room-img-wrapper">
+                            ${badgeHtmlFor(room)}
+                            <img src="${escapeHtml(room.image_url)}" class="home-room-img" loading="lazy"
+                                 alt="${escapeHtml(room.name)}"
+                                 onerror="this.onerror=null;this.src='${escapeHtml(S.defaultRoomImg)}';">
+                        </div>
                         <div class="card-body d-flex flex-column p-4">
                             <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                 <h5 class="fw-bold mb-0">${escapeHtml(room.name)}</h5>

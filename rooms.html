@@ -3,8 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Room Rates</title>
+    <title>Rooms &amp; Rates - E &amp; C Hotel</title>
+    <meta name="description" content="Explore comfortable, pet-friendly airconditioned rooms inclusive of breakfast at E & C Hotel along Airport Road, Laoag City.">
     <link rel="icon" type="image/png" href="images/ec_logo.png">
+    <meta name="theme-color" content="#09090b">
+
+    <!-- Open Graph Share Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="E &amp; C Hotel">
+    <meta property="og:locale" content="en_PH">
+    <meta property="og:url" content="https://echotelofficial-png.github.io/ec-hotel/rooms.html">
+    <meta property="og:title" content="Rooms &amp; Rates — E &amp; C Hotel Laoag City">
+    <meta property="og:description" content="Single, Double, Triple, and Family rooms inclusive of breakfast starting at ₱1,440/night.">
+    <meta property="og:image" content="https://echotelofficial-png.github.io/ec-hotel/images/rooms/7.jpg">
 
     <script>
         (function () {
@@ -30,42 +41,40 @@
     <link rel="stylesheet" href="css/theme.css">
 
     <style>
-        .filter-sidebar-card {
-            background: #ffffff;
-            border: 1px solid rgba(212, 175, 55, 0.35);
+        .rooms-filter-card {
             border-radius: 16px;
-            overflow-x: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            position: sticky;
+            top: 92px;
         }
-        .filter-box {
-            background-color: #faf8f3;
-            border: 1px solid rgba(212, 175, 55, 0.28);
+        .filter-section-box {
+            background-color: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.32);
             border-radius: 12px;
             padding: 14px;
         }
+        html[data-theme="dark"] .rooms-filter-card .filter-section-box {
+            background-color: rgba(20, 20, 20, 0.08);
+            border-color: rgba(20, 20, 20, 0.22);
+        }
         .room-list-card {
-            border: 1px solid rgba(212, 175, 55, 0.28);
             border-radius: 16px;
             overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .room-list-card:hover {
+            transform: translateY(-3px);
+        }
+        .room-list-img-col {
+            min-height: 265px;
         }
         .room-list-img {
             width: 100%;
             height: 100%;
-            min-height: 240px;
+            min-height: 265px;
             object-fit: cover;
             display: block;
-        }
-        @media (max-width: 767.98px) {
-            .room-list-img { max-height: 250px; }
-        }
-        .room-price-col {
-            background-color: #faf8f3;
-            border-top: 1px solid rgba(212, 175, 55, 0.28);
-        }
-        @media (min-width: 768px) {
-            .room-price-col {
-                border-top: 0;
-                border-left: 1px solid rgba(212, 175, 55, 0.28);
-            }
         }
         .facility-chip-icon {
             font-size: 0.9rem;
@@ -101,125 +110,132 @@
             color: #f5e6b3 !important;
             border-color: rgba(212, 175, 55, 0.65) !important;
         }
-        html[data-theme="dark"] .pet-badge-pill .pet-paw-icon {
-            color: #e8cc6b !important;
-        }
-        .policy-inline-card {
-            border-radius: 16px;
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            color: #1c1c1c;
-        }
-        .policy-inline-icon {
-            color: #8c6d1f;
+        html[data-theme="dark"] .pet-badge-pill .pet-paw-icon { color: #e8cc6b !important; }
+
+        .stay-summary-pill {
             display: inline-flex;
             align-items: center;
-            vertical-align: -2px;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #f3da7b;
         }
-        html[data-theme="dark"] .policy-inline-card { color: #111111 !important; }
-        html[data-theme="dark"] .policy-inline-card .policy-inline-icon { color: #141414 !important; }
-        .filter-sidebar-card .form-check-input:checked {
-            background-color: #d4af37;
-            border-color: #aa8222;
+        html[data-theme="light"] .stay-summary-pill {
+            color: #6e5516;
+            background: rgba(212, 175, 55, 0.18);
         }
-        @media (min-width: 992px) {
-            .filter-sidebar-sticky {
-                position: sticky;
-                top: 120px;
-                z-index: 10;
-                max-height: calc(100vh - 138px);
-                overflow-y: auto;
+
+        .policies-strip-card {
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+        }
+        .policy-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .policy-icon-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #8c6d1f;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .policy-icon-badge svg { width: 17px; height: 17px; display: block; }
+        .policy-title { font-weight: 700; color: #1c1c1c; line-height: 1.3; margin-bottom: 2px; }
+        .policy-detail { color: #4a4334; font-weight: 500; line-height: 1.4; }
+        html[data-theme="dark"] .policies-strip-card .policy-icon-badge {
+            background: #141414 !important;
+            border-color: rgba(17, 17, 17, 0.65) !important;
+            color: #e8cc6b !important;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+        }
+        html[data-theme="dark"] .policies-strip-card .policy-title { color: #111111 !important; }
+        html[data-theme="dark"] .policies-strip-card .policy-detail { color: #231d0a !important; }
+
+        @media (max-width: 991.98px) {
+            .rooms-filter-card {
+                position: static;
             }
         }
-        html[data-theme="dark"] .filter-sidebar-card {
-            background: linear-gradient(145deg, #e2c25f 0%, #d4af37 56%, #c79e29 100%) !important;
-            color: #111111 !important;
-            border: 1px solid rgba(232, 204, 107, 0.55) !important;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5) !important;
-        }
-        html[data-theme="dark"] .filter-sidebar-card .filter-box {
-            background-color: #ebd385 !important;
-            border-color: rgba(17, 17, 17, 0.2) !important;
-            color: #111111 !important;
-        }
-        html[data-theme="dark"] .filter-sidebar-card .text-dark,
-        html[data-theme="dark"] .filter-sidebar-card label,
-        html[data-theme="dark"] .filter-sidebar-card .form-check-label { color: #111111 !important; }
-        html[data-theme="dark"] .filter-sidebar-card .text-muted { color: #2f260c !important; }
-        html[data-theme="dark"] .filter-sidebar-card .text-warning { color: #141414 !important; }
-        html[data-theme="dark"] .filter-sidebar-card .form-control,
-        html[data-theme="dark"] .filter-sidebar-card .form-select {
-            background-color: #fffdf6 !important;
-            color: #111111 !important;
-            border-color: rgba(17, 17, 17, 0.42) !important;
-        }
-        html[data-theme="dark"] .filter-sidebar-card .form-check-input:checked {
-            background-color: #141414 !important;
-            border-color: #141414 !important;
-        }
-        html[data-theme="dark"] .filter-sidebar-card .custom-bg {
-            background-color: #f2d97d !important;
-            background-image: none !important;
-            border: 1px solid #111111 !important;
-            color: #000000 !important;
-            font-weight: 600;
-        }
-        html[data-theme="dark"] .filter-sidebar-card .custom-bg:hover {
-            background-color: #141414 !important;
-            border-color: #141414 !important;
-            color: #f5de89 !important;
-        }
-        html[data-theme="dark"] .filter-sidebar-card .btn-outline-secondary {
-            background-color: #f6e7b3 !important;
-            color: #141414 !important;
-            border-color: rgba(17, 17, 17, 0.4) !important;
-        }
-        html[data-theme="dark"] .room-list-card .room-price-col {
-            background-color: #ebd385 !important;
-            border-color: rgba(17, 17, 17, 0.2) !important;
+        @media (max-width: 767.98px) {
+            .room-list-img-col,
+            .room-list-img {
+                min-height: 230px;
+                max-height: 250px;
+            }
         }
     </style>
 </head>
 <body>
     <div id="site-header"></div>
 
-    <div class="my-5 px-4 text-center">
-        <h2 class="fw-bold h-font">ROOM RATES</h2>
-        <div class="h-line"></div>
-        <p class="text-muted small mt-2 mb-0">
-            *Rates are inclusive of breakfast &bull; *Rates do not reflect peak season rates &bull; Check-in: 2:00 PM / Check-out: 12:00 NN
-        </p>
-    </div>
+    <!-- Page Header -->
+    <section class="container mt-4 pt-2 px-3 px-md-4">
+        <div class="text-center ec-reveal">
+            <h1 class="fw-bold h-font mb-1">OUR ROOMS &amp; RATES</h1>
+            <div class="h-line mb-2"></div>
+            <p class="text-muted small mb-0">
+                *All published rates are inclusive of breakfast &bull; *Rates do not reflect peak season rates
+            </p>
+        </div>
+    </section>
 
-    <div class="container mb-5">
-        <div id="roomsDateNotice"></div>
+    <!-- Main Filter + Rooms Listing -->
+    <section class="container my-4 px-3 px-md-4">
+        <div class="row g-4 align-items-start">
 
-        <div class="row g-4">
             <!-- Left Filter Sidebar -->
             <div class="col-lg-3">
-                <div class="filter-sidebar-card shadow-sm filter-sidebar-sticky">
-                    <div class="d-flex justify-content-between align-items-center px-3 py-3" style="background-color: #141414; color: #e8cc6b; border-bottom: 2px solid #d4af37;">
-                        <h6 class="mb-0 fw-semibold" style="color: #e8cc6b !important;"><i class="bi bi-funnel-fill me-2"></i>FILTERS</h6>
-                        <button class="btn btn-sm btn-outline-warning d-lg-none shadow-none py-0 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#roomsFilterCollapse" aria-expanded="false">
-                            Toggle
-                        </button>
-                    </div>
+                <div class="card rooms-filter-card shadow-sm">
+                    <div class="card-body p-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <h5 class="fw-bold h-font mb-0 d-flex align-items-center gap-2">
+                                <i class="bi bi-sliders"></i> Filter Rooms
+                            </h5>
+                            <button class="btn btn-sm btn-outline-dark d-lg-none shadow-none" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#roomsFilterCollapse"
+                                    aria-expanded="false" aria-controls="roomsFilterCollapse">
+                                <i class="bi bi-funnel-fill me-1"></i>Toggle
+                            </button>
+                        </div>
 
-                    <div class="collapse d-lg-block p-3" id="roomsFilterCollapse">
-                        <form id="roomsFilterForm">
-                            <div class="filter-box mb-3">
-                                <div class="small fw-semibold text-dark mb-2">Preferred Dates</div>
-                                <label for="rm_check_in" class="form-label small text-muted mb-1">Check-in (2:00 PM)</label>
-                                <input type="date" id="rm_check_in" name="check_in" class="form-control form-control-sm shadow-none mb-2">
-                                <label for="rm_check_out" class="form-label small text-muted mb-1">Check-out (12:00 NN)</label>
-                                <input type="date" id="rm_check_out" name="check_out" class="form-control form-control-sm shadow-none">
+                        <div class="collapse d-lg-block mt-3" id="roomsFilterCollapse">
+                            <!-- Stay Dates -->
+                            <div class="filter-section-box mb-3">
+                                <div class="fw-semibold small mb-2">
+                                    <i class="bi bi-calendar-event me-1"></i>Check Availability
+                                </div>
+                                <div class="mb-2">
+                                    <label for="flt_check_in" class="form-label small mb-1">Check-in</label>
+                                    <input type="date" id="flt_check_in" class="form-control form-control-sm shadow-none">
+                                </div>
+                                <div>
+                                    <label for="flt_check_out" class="form-label small mb-1">Check-out</label>
+                                    <input type="date" id="flt_check_out" class="form-control form-control-sm shadow-none">
+                                </div>
                             </div>
 
-                            <div class="filter-box mb-3">
-                                <div class="small fw-semibold text-dark mb-2">Guests</div>
+                            <!-- Guests -->
+                            <div class="filter-section-box mb-3">
+                                <div class="fw-semibold small mb-2">
+                                    <i class="bi bi-people-fill me-1"></i>Guests
+                                </div>
                                 <div class="row g-2">
                                     <div class="col-6">
-                                        <label for="rm_adults" class="form-label small text-muted mb-1">Adults</label>
-                                        <select id="rm_adults" name="adults" class="form-select form-select-sm shadow-none">
+                                        <label for="flt_adults" class="form-label small mb-1">Adults</label>
+                                        <select id="flt_adults" class="form-select form-select-sm shadow-none">
                                             <option value="0">Any</option>
                                             <option value="1">1+</option>
                                             <option value="2">2+</option>
@@ -229,8 +245,8 @@
                                         </select>
                                     </div>
                                     <div class="col-6">
-                                        <label for="rm_children" class="form-label small text-muted mb-1">Children</label>
-                                        <select id="rm_children" name="children" class="form-select form-select-sm shadow-none">
+                                        <label for="flt_children" class="form-label small mb-1">Children</label>
+                                        <select id="flt_children" class="form-select form-select-sm shadow-none">
                                             <option value="0">Any</option>
                                             <option value="1">1+</option>
                                             <option value="2">2+</option>
@@ -239,46 +255,59 @@
                                 </div>
                             </div>
 
-                            <div class="filter-box mb-3">
-                                <div class="small fw-semibold text-dark mb-2">Pets</div>
-                                <div class="form-check">
-                                    <input class="form-check-input shadow-none" type="checkbox" id="rm_pet_friendly" name="pet_friendly" value="1">
-                                    <label class="form-check-label small" for="rm_pet_friendly" id="petFilterLabel">Pet-Friendly Only</label>
+                            <!-- Pet-Friendly -->
+                            <div class="filter-section-box mb-3">
+                                <div class="fw-semibold small mb-2">
+                                    <i class="bi bi-heart-fill me-1"></i>Pets
                                 </div>
-                                <small class="text-muted d-block mt-1" style="font-size: 0.72rem;" id="petFilterHint">₱500 small pets / ₱1,000 big pets. Compute total in More Details.</small>
-                            </div>
-
-                            <div class="filter-box mb-3">
-                                <div class="small fw-semibold text-dark mb-2">Amenities</div>
-                                <div id="facilitiesFilterList"></div>
-                            </div>
-
-                            <div class="filter-box mb-3">
-                                <label for="rm_sort" class="small fw-semibold text-dark mb-2 d-block">Sort By</label>
-                                <select id="rm_sort" name="sort" class="form-select form-select-sm shadow-none">
-                                    <option value="default">Recommended</option>
-                                    <option value="price_asc">Price: Low to High</option>
-                                    <option value="price_desc">Price: High to Low</option>
+                                <select id="flt_pets" class="form-select form-select-sm shadow-none">
+                                    <option value="">Any Room</option>
+                                    <option value="1">Pet-Friendly Only</option>
                                 </select>
                             </div>
 
-                            <div class="d-grid gap-2">
-                                <button type="submit" class="btn btn-sm custom-bg text-white shadow-none fw-medium py-2">Apply Filters</button>
-                                <button type="button" id="resetFiltersBtn" class="btn btn-sm btn-outline-secondary shadow-none d-none">Reset Filters</button>
+                            <!-- Amenities -->
+                            <div class="filter-section-box mb-3">
+                                <div class="fw-semibold small mb-2">
+                                    <i class="bi bi-stars me-1"></i>Amenities
+                                </div>
+                                <div id="fltFacilitiesWrap" class="d-flex flex-column gap-1 small"></div>
                             </div>
-                        </form>
+
+                            <button type="button" id="btnResetFilters" class="btn btn-sm btn-outline-dark w-100 rounded-pill fw-semibold shadow-none">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Filters
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Right: Rooms Listing -->
+            <!-- Right Room Results Column -->
             <div class="col-lg-9">
-                <div id="roomsSummaryBar" class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 px-1"></div>
-                <div id="roomsListContainer"></div>
-                <div class="card policy-inline-card shadow-sm p-4 mt-2 small" id="roomsPoliciesCard"></div>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="small fw-semibold" id="roomsCountLabel">Showing all rooms</span>
+                        <span class="stay-summary-pill d-none" id="staySummaryPill"></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="flt_sort" class="small mb-0 text-nowrap">Sort by:</label>
+                        <select id="flt_sort" class="form-select form-select-sm shadow-none" style="width: auto;">
+                            <option value="featured">Recommended</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="price_desc">Price: High to Low</option>
+                            <option value="capacity_desc">Capacity: Largest First</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="roomsListContainer" class="d-flex flex-column gap-4"></div>
+
+                <!-- Policies Strip -->
+                <div class="card policies-strip-card shadow-sm mt-4 p-4" id="roomsPoliciesStrip"></div>
             </div>
+
         </div>
-    </div>
+    </section>
 
     <div id="site-footer"></div>
 
@@ -286,219 +315,279 @@
     <script src="js/site.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const { escapeHtml, formatMoney, renderStars, getRoomFacilities, renderFacIcon, renderHeader, renderFooter } = window.EC_UI;
+            const { escapeHtml, formatMoney, renderStars, getRoomFacilities, renderFacIcon, renderRoomBadge, renderHeader, renderFooter } = window.EC_UI;
             const S = window.EC_SITE;
             const p = S.hotel.policies;
-            const cur = S.hotel.currency;
+            const badgeHtmlFor = (room) => (typeof renderRoomBadge === 'function' ? renderRoomBadge(room) : '');
 
             renderHeader('rooms.html');
             renderFooter();
 
-            document.getElementById('petFilterLabel').innerHTML = `<span class="text-warning me-1">${S.pawSvg}</span>Pet-Friendly Only`;
-            document.getElementById('petFilterHint').textContent = `${cur}${p.petFeeSmall} small pets / ${cur}${p.petFeeBig.toLocaleString('en-PH')} big pets. Compute total in More Details.`;
+            const inEl = document.getElementById('flt_check_in');
+            const outEl = document.getElementById('flt_check_out');
+            const adultsEl = document.getElementById('flt_adults');
+            const childrenEl = document.getElementById('flt_children');
+            const petsEl = document.getElementById('flt_pets');
+            const sortEl = document.getElementById('flt_sort');
+            const facWrap = document.getElementById('fltFacilitiesWrap');
+            const listWrap = document.getElementById('roomsListContainer');
+            const countLabel = document.getElementById('roomsCountLabel');
+            const stayPill = document.getElementById('staySummaryPill');
 
-            document.getElementById('roomsPoliciesCard').innerHTML = `
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <div class="mb-2">
-                            <strong><i class="bi bi-clock policy-inline-icon me-1" aria-hidden="true"></i>Check-in / Check-out:</strong>
-                            ${escapeHtml(p.checkIn)} / ${escapeHtml(p.checkOut)}
-                        </div>
-                        <div>
-                            <strong><i class="bi bi-hourglass-split policy-inline-icon me-1" aria-hidden="true"></i>Early / Late Check-out:</strong>
-                            ${escapeHtml(cur)}${p.earlyLateFeePerHour} per hour
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="mb-2">
-                            <strong><span class="policy-inline-icon me-1">${S.pawSvg}</span>Pet Fee:</strong>
-                            ${escapeHtml(cur)}${p.petFeeSmall} (small pets) / ${escapeHtml(cur)}${p.petFeeBig.toLocaleString('en-PH')} (big pets)
-                        </div>
-                        <div>
-                            <strong><i class="bi bi-plus-square policy-inline-icon me-1" aria-hidden="true"></i>Extra Bed w/ Breakfast:</strong>
-                            ${escapeHtml(cur)}${p.extraBedFee}
-                        </div>
-                    </div>
-                </div>`;
-
-            const facContainer = document.getElementById('facilitiesFilterList');
-            facContainer.innerHTML = S.facilities.map(f => `
-                <div class="form-check mb-1">
-                    <input class="form-check-input shadow-none" type="checkbox" id="fac_${f.id}" name="facilities" value="${f.id}">
-                    <label class="form-check-label small" for="fac_${f.id}">${escapeHtml(f.name)}</label>
-                </div>
-            `).join('');
-
-            const form = document.getElementById('roomsFilterForm');
-            const inEl = document.getElementById('rm_check_in');
-            const outEl = document.getElementById('rm_check_out');
-            const adultsEl = document.getElementById('rm_adults');
-            const childrenEl = document.getElementById('rm_children');
-            const petEl = document.getElementById('rm_pet_friendly');
-            const sortEl = document.getElementById('rm_sort');
-            const resetBtn = document.getElementById('resetFiltersBtn');
-            const noticeEl = document.getElementById('roomsDateNotice');
-            const summaryBar = document.getElementById('roomsSummaryBar');
-            const listContainer = document.getElementById('roomsListContainer');
-
+            // Setup min dates
             const formatISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
             const today = new Date();
             const tomorrow = new Date(today);
             tomorrow.setDate(today.getDate() + 1);
-            const minIn = formatISO(today);
-            const defaultMinOut = formatISO(tomorrow);
+            inEl.min = formatISO(today);
+            outEl.min = formatISO(tomorrow);
 
-            inEl.min = minIn;
-            outEl.min = defaultMinOut;
+            // Render Amenity Checkboxes
+            const filterFacIds = [1, 2, 4, 5, 6, 8, 9, 10];
+            const filterFacs = S.facilities.filter(f => filterFacIds.includes(f.id));
+            facWrap.innerHTML = filterFacs.map(f => `
+                <div class="form-check">
+                    <input class="form-check-input shadow-none flt-fac-cb" type="checkbox" value="${f.id}" id="flt_fac_${f.id}">
+                    <label class="form-check-label d-inline-flex align-items-center" for="flt_fac_${f.id}">
+                        ${renderFacIcon(f, 'facility-chip-icon')}
+                        <span>${escapeHtml(f.name)}</span>
+                    </label>
+                </div>
+            `).join('');
 
-            inEl.addEventListener('change', function () {
-                if (!inEl.value) { outEl.min = defaultMinOut; return; }
-                const dt = new Date(inEl.value + 'T00:00:00');
-                dt.setDate(dt.getDate() + 1);
-                const minOut = formatISO(dt);
-                outEl.min = minOut;
-                if (!outEl.value || outEl.value <= inEl.value) outEl.value = minOut;
-            });
-
+            // Read URL parameters from Homepage Search Bar
             const params = new URLSearchParams(window.location.search);
             if (params.get('check_in')) inEl.value = params.get('check_in');
             if (params.get('check_out')) outEl.value = params.get('check_out');
-            if (params.get('adults')) adultsEl.value = String(Math.min(5, Math.max(0, parseInt(params.get('adults'), 10) || 0)));
-            if (params.get('children')) childrenEl.value = String(Math.min(2, Math.max(0, parseInt(params.get('children'), 10) || 0)));
-            if (params.get('pet_friendly') === '1') petEl.checked = true;
-            if (params.get('sort')) sortEl.value = params.get('sort');
+            if (params.get('adults')) adultsEl.value = params.get('adults');
+            if (params.get('children')) childrenEl.value = params.get('children');
+            if (params.get('pet_friendly')) petsEl.value = params.get('pet_friendly');
+
+            function getNightsCount() {
+                if (!inEl.value || !outEl.value) return 0;
+                const d1 = new Date(inEl.value + 'T00:00:00');
+                const d2 = new Date(outEl.value + 'T00:00:00');
+                const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+                return diff > 0 ? diff : 0;
+            }
+
+            function buildQueryString(extra = {}) {
+                const q = new URLSearchParams();
+                Object.keys(extra).forEach(k => {
+                    if (extra[k] !== '' && extra[k] != null) q.set(k, extra[k]);
+                });
+                if (inEl.value) q.set('check_in', inEl.value);
+                if (outEl.value) q.set('check_out', outEl.value);
+                if (Number(adultsEl.value) > 0) q.set('adults', adultsEl.value);
+                if (Number(childrenEl.value) > 0) q.set('children', childrenEl.value);
+                if (petsEl.value) q.set('pet_friendly', petsEl.value);
+                return q.toString();
+            }
 
             function renderRooms() {
-                const checkIn = inEl.value;
-                const checkOut = outEl.value;
-                const adults = parseInt(adultsEl.value, 10) || 0;
-                const children = parseInt(childrenEl.value, 10) || 0;
-                const petOnly = petEl.checked;
-                const sort = sortEl.value;
-                const selectedFacs = Array.from(form.querySelectorAll('input[name="facilities"]:checked')).map(cb => parseInt(cb.value, 10));
+                const minAdults = Number(adultsEl.value) || 0;
+                const minChildren = Number(childrenEl.value) || 0;
+                const petOnly = petsEl.value === '1';
+                const selectedFacs = Array.from(document.querySelectorAll('.flt-fac-cb:checked')).map(cb => Number(cb.value));
+                const nights = getNightsCount();
 
-                let notice = '';
-                if (checkIn && checkIn < minIn) notice = 'Please select today or an upcoming check-in date.';
-                else if (checkIn && checkOut && checkOut <= checkIn) notice = 'Check-out date must be after the check-in date.';
-                else if ((checkIn && !checkOut) || (!checkIn && checkOut)) notice = 'Select both Check-in and Check-out dates to attach your stay schedule when inquiring.';
-
-                noticeEl.innerHTML = notice ? `
-                    <div class="alert alert-warning alert-dismissible fade show small" role="alert">
-                        <i class="bi bi-info-circle me-1"></i> ${escapeHtml(notice)}
-                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>` : '';
-
-                const hasValidDates = (checkIn && checkOut && checkIn >= minIn && checkOut > checkIn);
-                const hasFilters = Boolean(checkIn || checkOut || adults > 0 || children > 0 || petOnly || selectedFacs.length || sort !== 'default');
-                resetBtn.classList.toggle('d-none', !hasFilters);
+                if (nights > 0) {
+                    stayPill.classList.remove('d-none');
+                    stayPill.innerHTML = `<i class="bi bi-moon-stars-fill"></i> ${nights} night${nights > 1 ? 's' : ''} selected`;
+                } else {
+                    stayPill.classList.add('d-none');
+                }
 
                 let filtered = S.rooms.filter(room => {
-                    if (adults > 0 && room.guests_adults < adults) return false;
-                    if (children > 0 && room.guests_children < children) return false;
+                    if (minAdults > 0 && room.guests_adults < minAdults) return false;
+                    if (minChildren > 0 && room.guests_children < minChildren) return false;
                     if (petOnly && !room.pet_friendly) return false;
-                    if (selectedFacs.length && !selectedFacs.every(id => (room.facility_ids || []).includes(id))) return false;
+                    if (selectedFacs.length) {
+                        const rFacs = Array.isArray(room.facility_ids) ? room.facility_ids : [];
+                        if (!selectedFacs.every(id => rFacs.includes(id))) return false;
+                    }
                     return true;
                 });
 
-                if (sort === 'price_asc') filtered.sort((a, b) => a.price_per_night - b.price_per_night);
-                else if (sort === 'price_desc') filtered.sort((a, b) => b.price_per_night - a.price_per_night);
-                else filtered.sort((a, b) => a.id - b.id);
+                const sortMode = sortEl.value;
+                if (sortMode === 'price_asc') {
+                    filtered.sort((a, b) => a.price_per_night - b.price_per_night);
+                } else if (sortMode === 'price_desc') {
+                    filtered.sort((a, b) => b.price_per_night - a.price_per_night);
+                } else if (sortMode === 'capacity_desc') {
+                    filtered.sort((a, b) => b.guests_adults - a.guests_adults);
+                } else {
+                    // Recommended: featured rooms first, then original order
+                    filtered.sort((a, b) => (b.badge ? 1 : 0) - (a.badge ? 1 : 0) || a.id - b.id);
+                }
+
+                countLabel.textContent = `Showing ${filtered.length} of ${S.rooms.length} room type${S.rooms.length > 1 ? 's' : ''}`;
 
                 if (!filtered.length) {
-                    summaryBar.innerHTML = '';
-                    listContainer.innerHTML = `
-                        <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
-                            <div class="card-body">
-                                <i class="bi bi-search fs-1 text-warning mb-2 d-block"></i>
-                                <h5 class="fw-semibold">No Matching Rooms Found</h5>
-                                <p class="text-muted small mb-3">Try lowering the guest count or removing some amenity filters.</p>
-                                <button type="button" id="emptyResetBtn" class="btn btn-sm custom-bg text-white px-4 shadow-none">Show All Rooms</button>
+                    listWrap.innerHTML = `
+                        <div class="card rounded-4 shadow-sm p-5 text-center">
+                            <i class="bi bi-search fs-1 text-warning mb-2"></i>
+                            <h5 class="fw-bold mb-1">No matching rooms found</h5>
+                            <p class="small text-muted mb-3">Try adjusting your guest count or selected amenities, or contact our front desk for custom group setups.</p>
+                            <div>
+                                <button type="button" class="btn btn-sm custom-bg text-white rounded-pill px-4" onclick="document.getElementById('btnResetFilters').click();">
+                                    Show All Rooms
+                                </button>
                             </div>
                         </div>`;
-                    document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
                     return;
                 }
 
-                const fmtShort = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
-                summaryBar.innerHTML = `
-                    <span class="small text-muted">Showing <strong>${filtered.length}</strong> official room ${filtered.length === 1 ? 'type' : 'types'}</span>
-                    ${hasValidDates ? `
-                        <span class="badge rounded-pill text-bg-light border small">
-                            <i class="bi bi-calendar-range text-warning me-1"></i>
-                            ${escapeHtml(fmtShort(checkIn))} &ndash; ${escapeHtml(fmtShort(checkOut))}
-                        </span>` : ''}`;
-
-                listContainer.innerHTML = filtered.map(room => {
-                    const facs = getRoomFacilities(room).slice(0, 6);
-                    const q = new URLSearchParams({ room: room.name });
-                    const dq = new URLSearchParams({ id: String(room.id) });
-                    if (hasValidDates) {
-                        q.set('check_in', checkIn); q.set('check_out', checkOut);
-                        dq.set('check_in', checkIn); dq.set('check_out', checkOut);
-                    }
-                    if (adults > 0) {
-                        const aVal = String(Math.min(room.guests_adults, adults));
-                        q.set('adults', aVal); dq.set('adults', aVal);
-                    }
-                    if (children > 0) {
-                        const cVal = String(Math.min(room.guests_children, children));
-                        q.set('children', cVal); dq.set('children', cVal);
-                    }
+                listWrap.innerHTML = filtered.map(room => {
+                    const facs = getRoomFacilities(room);
+                    const featuredClass = room.badge ? 'is-featured-room' : '';
+                    const estTotal = nights > 0 ? room.price_per_night * nights : 0;
+                    const inquireUrl = `contact.html?${buildQueryString({ room: room.name })}`;
+                    const detailsUrl = `room_details.html?${buildQueryString({ id: room.id })}`;
 
                     return `
-                    <div class="card room-list-card pop shadow-sm mb-4">
-                        <div class="row g-0 align-items-stretch">
-                            <div class="col-md-5 position-relative">
+                    <div class="card room-list-card ${featuredClass} shadow-sm pop">
+                        <div class="row g-0">
+                            <div class="col-md-5 room-img-wrapper room-list-img-col">
+                                ${badgeHtmlFor(room)}
                                 <img src="${escapeHtml(room.image_url)}" class="room-list-img" loading="lazy"
                                      alt="${escapeHtml(room.name)}"
                                      onerror="this.onerror=null;this.src='${escapeHtml(S.defaultRoomImg)}';">
+                                <span class="room-price-pill">
+                                    ${formatMoney(room.price_per_night)} / night
+                                </span>
                             </div>
-                            <div class="col-md-4 p-4 card-body d-flex flex-column justify-content-center">
-                                <h5 class="fw-bold mb-1">${escapeHtml(room.name)}</h5>
-                                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                                    <span class="text-warning small">${renderStars(room.rating)}</span>
-                                    <span class="badge rounded-pill text-bg-light border small">${escapeHtml(room.occupancy_label)} &bull; ${escapeHtml(room.beds_label)}</span>
-                                </div>
-                                <p class="small text-muted mb-3">${escapeHtml(room.features_description)}</p>
-                                <div class="mb-3">
-                                    <div class="small fw-semibold text-dark mb-1">Inclusions</div>
-                                    <div class="d-flex flex-wrap gap-1">
-                                        ${facs.map(f => `
-                                            <span class="badge rounded-pill text-bg-light border small fw-normal py-1 px-2 d-inline-flex align-items-center">
-                                                ${renderFacIcon(f, 'facility-chip-icon')}
-                                                ${escapeHtml(f.name)}
-                                            </span>
-                                        `).join('')}
+                            <div class="col-md-7">
+                                <div class="card-body d-flex flex-column h-100 p-4">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                        <h4 class="fw-bold h-font mb-0">${escapeHtml(room.name)}</h4>
+                                        <span class="text-warning small text-nowrap">${renderStars(room.rating)}</span>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <span class="fw-bold fs-5" style="color: var(--gold_hover);">${formatMoney(room.price_per_night)}</span>
+                                        <small class="text-muted">/ night &bull; Inclusive of Breakfast</small>
+                                        ${nights > 0 ? `
+                                            <div class="small fw-semibold mt-1">
+                                                Estimated ${nights} night${nights > 1 ? 's' : ''}: ${formatMoney(estTotal)}
+                                            </div>` : ''}
+                                    </div>
+
+                                    <div class="d-flex flex-wrap gap-2 mb-3 small">
+                                        <span class="badge rounded-pill text-bg-light border fw-medium py-1 px-2">
+                                            <i class="bi bi-people-fill text-warning me-1"></i>${escapeHtml(room.occupancy_label)}
+                                        </span>
+                                        <span class="badge rounded-pill text-bg-light border fw-medium py-1 px-2">
+                                            <i class="bi bi-lamp-fill text-warning me-1"></i>${escapeHtml(room.beds_label)}
+                                        </span>
+                                        <span class="badge pet-badge-pill ms-0">
+                                            <span class="pet-paw-icon">${S.pawSvg}</span>
+                                            <span>Pet-Friendly (₱${p.petFeeSmall} Small / ₱${p.petFeeBig.toLocaleString('en-PH')} Big)</span>
+                                        </span>
+                                    </div>
+
+                                    <p class="small text-muted mb-3">${escapeHtml(room.features_description)}</p>
+
+                                    <div class="mb-3">
+                                        <div class="small fw-semibold mb-1">Included Amenities</div>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            ${facs.slice(0, 7).map(f => `
+                                                <span class="badge rounded-pill text-bg-light border small fw-normal py-1 px-2 d-inline-flex align-items-center">
+                                                    ${renderFacIcon(f, 'facility-chip-icon')}
+                                                    ${escapeHtml(f.name)}
+                                                </span>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex flex-wrap gap-2 mt-auto pt-2">
+                                        <a href="${escapeHtml(inquireUrl)}" class="btn btn-sm custom-bg text-white flex-fill shadow-none fw-medium py-2">
+                                            <i class="bi bi-calendar-check me-1"></i>Inquire Now
+                                        </a>
+                                        <a href="${escapeHtml(detailsUrl)}" class="btn btn-sm btn-outline-dark flex-fill shadow-none fw-medium py-2">
+                                            <i class="bi bi-images me-1"></i>More Details &amp; Photos
+                                        </a>
                                     </div>
                                 </div>
-                                <div>
-                                    <span class="badge pet-badge-pill ms-0">
-                                        <span class="pet-paw-icon">${S.pawSvg}</span>
-                                        <span>Pet-Friendly (${escapeHtml(cur)}${p.petFeeSmall} Small / ${escapeHtml(cur)}${p.petFeeBig.toLocaleString('en-PH')} Big)</span>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="col-md-3 p-4 card-body room-price-col d-flex flex-column justify-content-center align-items-md-center text-md-center">
-                                <h5 class="fw-bold mb-1" style="color: var(--gold_hover);">${formatMoney(room.price_per_night)}</h5>
-                                <small class="text-muted mb-1">per night</small>
-                                <span class="badge rounded-pill text-bg-light border small mb-3">Inclusive of Breakfast</span>
-                                <a href="contact.html?${q.toString()}" class="btn btn-sm custom-bg text-white w-100 shadow-none fw-medium mb-2">Inquire Now</a>
-                                <a href="room_details.html?${dq.toString()}" class="btn btn-sm btn-outline-dark w-100 shadow-none">More Details</a>
                             </div>
                         </div>
                     </div>`;
                 }).join('');
             }
 
-            function resetAll() {
-                form.reset();
-                outEl.min = defaultMinOut;
-                history.replaceState(null, '', 'rooms.html');
+            // Events
+            inEl.addEventListener('change', function () {
+                if (inEl.value) {
+                    const dt = new Date(inEl.value + 'T00:00:00');
+                    dt.setDate(dt.getDate() + 1);
+                    const minOut = formatISO(dt);
+                    outEl.min = minOut;
+                    if (!outEl.value || outEl.value <= inEl.value) outEl.value = minOut;
+                }
                 renderRooms();
-            }
+            });
+            outEl.addEventListener('change', renderRooms);
+            adultsEl.addEventListener('change', renderRooms);
+            childrenEl.addEventListener('change', renderRooms);
+            petsEl.addEventListener('change', renderRooms);
+            sortEl.addEventListener('change', renderRooms);
+            document.querySelectorAll('.flt-fac-cb').forEach(cb => cb.addEventListener('change', renderRooms));
 
-            form.addEventListener('submit', function (e) { e.preventDefault(); renderRooms(); });
-            resetBtn.addEventListener('click', resetAll);
+            document.getElementById('btnResetFilters').addEventListener('click', function () {
+                inEl.value = '';
+                outEl.value = '';
+                adultsEl.value = '0';
+                childrenEl.value = '0';
+                petsEl.value = '';
+                sortEl.value = 'featured';
+                document.querySelectorAll('.flt-fac-cb').forEach(cb => cb.checked = false);
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState({}, '', 'rooms.html');
+                }
+                renderRooms();
+            });
+
+            // Policies Strip
+            document.getElementById('roomsPoliciesStrip').innerHTML = `
+                <div class="row g-4 align-items-start small">
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="policy-item">
+                            <span class="policy-icon-badge"><i class="bi bi-clock" aria-hidden="true"></i></span>
+                            <div>
+                                <div class="policy-title">Check-in / Check-out</div>
+                                <div class="policy-detail">Check-in: ${escapeHtml(p.checkIn)}<br>Check-out: ${escapeHtml(p.checkOut)}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="policy-item">
+                            <span class="policy-icon-badge"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
+                            <div>
+                                <div class="policy-title">Early / Late Check-out</div>
+                                <div class="policy-detail">${escapeHtml(S.hotel.currency)}${p.earlyLateFeePerHour} per hour</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="policy-item">
+                            <span class="policy-icon-badge">${S.pawSvg}</span>
+                            <div>
+                                <div class="policy-title">Pet Fee</div>
+                                <div class="policy-detail">${escapeHtml(S.hotel.currency)}${p.petFeeSmall} small pets<br>${escapeHtml(S.hotel.currency)}${p.petFeeBig.toLocaleString('en-PH')} big pets</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="policy-item">
+                            <span class="policy-icon-badge"><i class="bi bi-plus-square" aria-hidden="true"></i></span>
+                            <div>
+                                <div class="policy-title">Extra Bed w/ Breakfast</div>
+                                <div class="policy-detail">${escapeHtml(S.hotel.currency)}${p.extraBedFee}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+
             renderRooms();
         });
     </script>

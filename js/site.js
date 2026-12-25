@@ -239,6 +239,7 @@
             {
                 id: 2,
                 name: 'Double Room',
+                badge: { text: 'Most Popular', icon: 'bi-fire', variant: 'gold' },
                 occupancy_label: '2 Pax',
                 beds_label: '1 Twin Bed',
                 price_per_night: 2440,
@@ -285,6 +286,7 @@
             {
                 id: 4,
                 name: 'Family Room',
+                badge: { text: 'Best for Families', icon: 'bi-people-fill', variant: 'obsidian' },
                 occupancy_label: '5 Pax',
                 beds_label: '1 Queen, 3 Single',
                 price_per_night: 5000,
@@ -1164,6 +1166,17 @@
         return `<i class="${escapeHtml(cls)}" aria-hidden="true"></i>`;
     }
 
+    function renderRoomBadge(room) {
+        if (!room || !room.badge || !room.badge.text) return '';
+        const variant = room.badge.variant === 'obsidian' ? 'is-obsidian' : 'is-gold';
+        const icon = room.badge.icon || 'bi-star-fill';
+        return `
+            <span class="ec-room-badge ${variant}">
+                <i class="bi ${escapeHtml(icon)}" aria-hidden="true"></i>
+                <span>${escapeHtml(room.badge.text)}</span>
+            </span>`;
+    }
+
     function probeImage(url) {
         return new Promise(function (resolve) {
             const img = new Image();
@@ -1601,6 +1614,7 @@
         renderStars,
         getRoomFacilities,
         renderFacIcon,
+        renderRoomBadge,
         resolveGallery,
         renderFaqAccordion,
         renderHeader,

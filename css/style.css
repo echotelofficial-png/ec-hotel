@@ -47,3 +47,52 @@
   height: 14px;
   object-fit: contain;
 }
+/* =========================================================
+   ROOM FEATURED BADGES ("MOST POPULAR" / "BEST FOR FAMILIES")
+   ========================================================= */
+.ec-room-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+    pointer-events: none;
+}
+
+.ec-room-badge.is-gold {
+    background: linear-gradient(135deg, #f3da7b 0%, #d4af37 55%, #b58c24 100%);
+    color: #0e0e10 !important;
+    border: 1px solid rgba(255, 245, 200, 0.8);
+}
+
+.ec-room-badge.is-gold i {
+    color: #0e0e10 !important;
+}
+
+.ec-room-badge.is-obsidian {
+    background: rgba(14, 14, 17, 0.86);
+    color: #f3da7b !important;
+    border: 1px solid rgba(243, 218, 123, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.ec-room-badge.is-obsidian i {
+    color: #f3da7b !important;
+}
+
+.home-room-card.is-featured-room,
+.room-list-card.is-featured-room {
+    border-color: rgba(212, 175, 55, 0.72) !important;
+    box-shadow: 0 12px 28px rgba(212, 175, 55, 0.14) !important;
+}
