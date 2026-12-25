@@ -1,27 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Contact Us &amp; FAQs - E &amp; C Hotel Laoag City</title>
-    <meta name="description" content="Contact E &amp; C Hotel in Laoag City (Airport Road, Brgy. 47 Bengcag, near NWU) for room reservations, Function Hall inquiries, airport transfer, and pet-friendly stay FAQs.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us &amp; Bookings - E &amp; C Hotel</title>
+    <meta name="description" content="Book or inquire directly with E & C Hotel in Laoag City via Messenger, Call, Text/SMS, or Gmail. 24/7 Front Desk near Laoag International Airport & NWU.">
+    <link rel="icon" type="image/png" href="images/ec_logo.png">
     <meta name="theme-color" content="#09090b">
 
-    <!-- Open Graph / Social Share Preview (Palitan ang YOUR-LIVE-DOMAIN.com kapag naka-deploy na) -->
+    <!-- Open Graph Share Preview -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="E &amp; C Hotel">
     <meta property="og:locale" content="en_PH">
-    <meta property="og:url" content="https://YOUR-LIVE-DOMAIN.com/contact.html">
-    <meta property="og:title" content="Contact Us &amp; FAQs — E &amp; C Hotel Laoag City">
-    <meta property="og:description" content="Book rooms inclusive of breakfast, inquire about our Function Hall, or read our pet-friendly &amp; check-in FAQs. Call 0947-470-2028 / 0917-555-1238.">
-    <meta property="og:image" content="https://YOUR-LIVE-DOMAIN.com/images/carousel/1.jpg">
-    <meta property="og:image:alt" content="E &amp; C Hotel Laoag City Guest Room">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Contact Us &amp; FAQs — E &amp; C Hotel Laoag City">
-    <meta name="twitter:description" content="Comfortable, pet-friendly stays inclusive of breakfast along Airport Road, Laoag City.">
-    <meta name="twitter:image" content="https://YOUR-LIVE-DOMAIN.com/images/carousel/1.jpg">
-
-    <link rel="icon" type="image/png" href="images/ec_logo.png">
+    <meta property="og:url" content="https://echotelofficial-png.github.io/ec-hotel/contact.html">
+    <meta property="og:title" content="Contact &amp; Book Directly — E &amp; C Hotel Laoag City">
+    <meta property="og:description" content="Reach our 24/7 front desk directly via Messenger, Call, Text, or Gmail for room reservations, Function Hall inquiries, and airport transfers.">
+    <meta property="og:image" content="https://echotelofficial-png.github.io/ec-hotel/images/carousel/1.jpg">
 
     <script>
         (function () {
@@ -47,11 +41,276 @@
     <link rel="stylesheet" href="css/theme.css">
 
     <style>
+        /* === DIRECT CONTACT HUB PANEL === */
+        .ec-contact-panel {
+            border-radius: 20px;
+            background: rgba(18, 18, 22, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+            padding: 26px;
+            color: #f5f0e1;
+        }
+        html[data-theme="light"] .ec-contact-panel {
+            background: #ffffff;
+            border-color: rgba(181, 141, 34, 0.38);
+            box-shadow: 0 14px 32px rgba(45, 34, 10, 0.1);
+            color: #1c180e;
+        }
+
+        .ec-panel-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #f3da7b;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+        }
+        html[data-theme="light"] .ec-panel-eyebrow {
+            color: #7c5e12;
+            background: rgba(212, 175, 55, 0.18);
+        }
+
+        .ec-panel-sub {
+            font-size: 0.88rem;
+            color: rgba(245, 240, 225, 0.76);
+            line-height: 1.55;
+        }
+        html[data-theme="light"] .ec-panel-sub {
+            color: #544b39;
+        }
+
+        /* === CHANNEL CARDS (MESSENGER, CALL, SMS, GMAIL) === */
+        .ec-channel-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 18px;
+            border-radius: 16px;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            color: #f5f0e1;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .ec-channel-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(243, 218, 123, 0.72);
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+            color: #ffffff;
+        }
+        html[data-theme="light"] .ec-channel-card {
+            background: #fdfbf6;
+            border-color: rgba(181, 141, 34, 0.32);
+            color: #1c180e;
+        }
+        html[data-theme="light"] .ec-channel-card:hover {
+            background: #faf4e1;
+            border-color: #b58c24;
+            box-shadow: 0 10px 24px rgba(92, 72, 22, 0.12);
+            color: #111111;
+        }
+
+        .ec-channel-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .ec-channel-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .ec-channel-icon.is-messenger {
+            background: linear-gradient(135deg, rgba(0, 153, 255, 0.2) 0%, rgba(160, 51, 255, 0.22) 100%);
+            border: 1px solid rgba(0, 153, 255, 0.45);
+        }
+        .ec-channel-icon.is-call {
+            background: rgba(34, 197, 94, 0.16);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            color: #4ade80;
+        }
+        .ec-channel-icon.is-sms {
+            background: rgba(212, 175, 55, 0.18);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #f3da7b;
+        }
+        .ec-channel-icon.is-gmail {
+            background: rgba(234, 67, 53, 0.16);
+            border: 1px solid rgba(234, 67, 53, 0.45);
+        }
+        html[data-theme="light"] .ec-channel-icon.is-call { color: #15803d; }
+        html[data-theme="light"] .ec-channel-icon.is-sms { color: #8c6a14; }
+
+        .ec-channel-pill {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.16);
+            color: #f3da7b;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            white-space: nowrap;
+        }
+        html[data-theme="light"] .ec-channel-pill {
+            background: #f5ebd1;
+            color: #7c5e12;
+            border-color: rgba(181, 141, 34, 0.4);
+        }
+
+        .ec-channel-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .ec-channel-desc {
+            font-size: 0.81rem;
+            opacity: 0.78;
+            line-height: 1.45;
+            margin-bottom: 14px;
+        }
+        .ec-channel-actions {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .ec-ch-btn {
+            flex: 1 1 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.16s ease, filter 0.18s ease, background-color 0.18s ease;
+        }
+        .ec-ch-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+        .ec-ch-btn.is-messenger {
+            background: linear-gradient(135deg, #0099ff 0%, #8b3dff 100%);
+            color: #ffffff !important;
+        }
+        .ec-ch-btn.is-call {
+            background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+            color: #ffffff !important;
+        }
+        .ec-ch-btn.is-sms {
+            background: linear-gradient(135deg, #f3da7b 0%, #c9a12e 100%);
+            color: #111111 !important;
+        }
+        .ec-ch-btn.is-gmail {
+            background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%);
+            color: #ffffff !important;
+        }
+        .ec-ch-btn.is-subtle {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(212, 175, 55, 0.42);
+            color: #f3da7b !important;
+        }
+        html[data-theme="light"] .ec-ch-btn.is-subtle {
+            background: #ffffff;
+            border-color: rgba(181, 141, 34, 0.48);
+            color: #6b4e0b !important;
+        }
+
+        /* === QUICK MESSAGE BUILDER === */
+        .ec-builder-label {
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #f3da7b;
+            margin-bottom: 5px;
+        }
+        html[data-theme="light"] .ec-builder-label { color: #7c5e12; }
+
+        .ec-builder-input {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color-scheme: dark;
+        }
+        .ec-builder-input:focus {
+            background-color: rgba(255, 255, 255, 0.13) !important;
+            border-color: #d4af37 !important;
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.22) !important;
+        }
+        .ec-builder-input option {
+            background-color: #141418;
+            color: #f5f0e1;
+        }
+        html[data-theme="light"] .ec-builder-input {
+            background-color: #fdfbf6 !important;
+            border-color: rgba(181, 141, 34, 0.35) !important;
+            color: #1c180e !important;
+            color-scheme: light;
+        }
+        html[data-theme="light"] .ec-builder-input option {
+            background-color: #ffffff;
+            color: #1c180e;
+        }
+
+        .ec-preview-box {
+            border-radius: 12px;
+            padding: 12px 14px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px dashed rgba(212, 175, 55, 0.45);
+            font-size: 0.82rem;
+            line-height: 1.55;
+            white-space: pre-line;
+            color: #f5f0e1;
+        }
+        html[data-theme="light"] .ec-preview-box {
+            background: #faf6eb;
+            color: #2c2414;
+        }
+
+        .ec-copy-toast {
+            display: none;
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: rgba(34, 197, 94, 0.16);
+            border: 1px solid rgba(34, 197, 94, 0.48);
+            color: #86efac;
+        }
+        .ec-copy-toast.is-shown { display: block; }
+        html[data-theme="light"] .ec-copy-toast {
+            background: #ecfdf5;
+            color: #166534;
+        }
+
+        /* Map Frame */
         .contact-map-frame {
             width: 100%;
-            height: 300px;
+            min-height: 320px;
+            height: 100%;
             border: 0;
-            border-radius: 12px;
+            border-radius: 14px;
             display: block;
         }
     </style>
@@ -59,83 +318,240 @@
 <body>
     <div id="site-header"></div>
 
-    <div class="my-5 px-4 text-center ec-reveal">
-        <h2 class="fw-bold h-font">CONTACT US</h2>
-        <div class="h-line"></div>
-        <p class="text-muted small mt-3 mb-0">
-            Have questions about room reservations, airport transfer, Function Hall, or bringing your pets? Reach out to us &mdash; we&rsquo;re here to help.
-        </p>
-    </div>
-
-    <div class="container mb-5 px-3 px-md-4">
-        <div class="row g-4 align-items-stretch">
-            <!-- Left: Map, One-Tap Directions & Contact Info -->
-            <div class="col-lg-6">
-                <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 ec-reveal">
-                    <div class="card-header py-3" style="background-color: #141414; color: #e8cc6b; border-bottom: 2px solid #d4af37;">
-                        <h6 class="mb-0 fw-semibold"><i class="bi bi-geo-alt-fill me-2"></i>Find Us &amp; Contact Details</h6>
-                    </div>
-                    <div class="card-body p-4 d-flex flex-column" id="contactInfoCard"></div>
-                </div>
-            </div>
-
-            <!-- Right: Direct Inquiry Form (Web3Forms + Smart Fallback) -->
-            <div class="col-lg-6">
-                <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 ec-reveal">
-                    <div class="card-header py-3" style="background-color: #141414; color: #e8cc6b; border-bottom: 2px solid #d4af37;">
-                        <h6 class="mb-0 fw-semibold"><i class="bi bi-chat-dots-fill me-2"></i>Send a Message / Inquiry</h6>
-                    </div>
-                    <div class="card-body p-4 d-flex flex-column">
-                        <div id="contactFormStatus"></div>
-                        <form id="staticContactForm" class="d-flex flex-column flex-grow-1">
-                            <input type="checkbox" name="botcheck" id="contact_botcheck" class="d-none" tabindex="-1" autocomplete="off">
-
-                            <div class="row g-3 mb-3">
-                                <div class="col-sm-6">
-                                    <label for="contact_name" class="form-label small fw-semibold mb-1">Full Name *</label>
-                                    <input type="text" id="contact_name" class="form-control shadow-none" maxlength="150" placeholder="Your name" required>
-                                </div>
-                                <div class="col-sm-6">
-                                    <label for="contact_phone" class="form-label small fw-semibold mb-1">Mobile Number</label>
-                                    <input type="tel" id="contact_phone" class="form-control shadow-none" maxlength="40" placeholder="09XX-XXX-XXXX (optional)">
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <label for="contact_email" class="form-label small fw-semibold mb-1">Email Address *</label>
-                                <input type="email" id="contact_email" class="form-control shadow-none" maxlength="150" placeholder="you@example.com" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="contact_subject" class="form-label small fw-semibold mb-1">Subject *</label>
-                                <input type="text" id="contact_subject" class="form-control shadow-none" maxlength="200" placeholder="Room booking, airport transfer, function hall..." required>
-                            </div>
-                            <div class="mb-4 flex-grow-1">
-                                <label for="contact_message" class="form-label small fw-semibold mb-1">Message *</label>
-                                <textarea id="contact_message" class="form-control shadow-none" rows="5" maxlength="2000" style="resize: vertical;" placeholder="Write your message here..." required></textarea>
-                            </div>
-                            <div>
-                                <button type="submit" id="contactSubmitBtn" class="btn custom-bg text-white px-5 fw-semibold shadow-none w-100 py-2">
-                                    <i class="bi bi-send me-1"></i> SEND INQUIRY
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Frequently Asked Questions (FAQ Accordion) -->
-    <section class="container mb-5 pt-2 px-3 px-md-4" id="faqs">
-        <div class="text-center mb-4 ec-reveal">
-            <h2 class="fw-bold h-font mb-1">FREQUENTLY ASKED QUESTIONS</h2>
+    <!-- Page Header -->
+    <section class="container mt-4 pt-2 px-3 px-md-4">
+        <div class="text-center ec-reveal">
+            <h1 class="fw-bold h-font mb-1">CONTACT &amp; DIRECT BOOKING</h1>
             <div class="h-line mb-2"></div>
-            <p class="text-muted small mb-0">
-                Quick answers on check-in hours, breakfast inclusions, pet fees, airport transfer, and Function Hall reservations.
+            <p class="text-muted small mx-auto mb-0" style="max-width: 640px;">
+                Reach our 24/7 Front Desk directly via <strong>Messenger</strong>, <strong>Call / Text</strong>, or <strong>Gmail</strong> for instant room availability, airport transfer, pet inquiries, or Function Hall reservations.
             </p>
         </div>
-        <div class="row justify-content-center">
-            <div class="col-lg-10 ec-reveal" id="ecFaqContainer"></div>
+    </section>
+
+    <!-- Main Direct Contact Channels + Optional Quick Message Builder -->
+    <section class="container my-4 px-3 px-md-4">
+        <div class="row g-4 align-items-stretch">
+
+            <!-- LEFT / MAIN: Instant Direct Contact Icon Cards -->
+            <div class="col-lg-7">
+                <div class="ec-contact-panel h-100 d-flex flex-column ec-reveal">
+                    <div class="mb-3">
+                        <span class="ec-panel-eyebrow mb-2">
+                            <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Instant Direct Channels
+                        </span>
+                        <h3 class="fw-bold h-font mb-1">Choose How You Want to Reach Us</h3>
+                        <p class="ec-panel-sub mb-0">
+                            No long forms needed — tap your preferred app below. If you fill out the quick stay details on the right, your message will automatically attach to Text, Gmail, or copy cleanly for Messenger.
+                        </p>
+                    </div>
+
+                    <div class="row g-3 mt-1 flex-grow-1">
+
+                        <!-- 1. FACEBOOK MESSENGER -->
+                        <div class="col-sm-6">
+                            <div class="ec-channel-card">
+                                <div class="ec-channel-top">
+                                    <span class="ec-channel-icon is-messenger" aria-hidden="true">
+                                        <!-- Official Messenger Bolt SVG -->
+                                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <defs>
+                                                <linearGradient id="msgGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                                    <stop offset="0%" stop-color="#0099FF"/>
+                                                    <stop offset="60%" stop-color="#A033FF"/>
+                                                    <stop offset="100%" stop-color="#FF5280"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.454 5.504 3.727 7.196V22l3.405-1.869c.909.252 1.872.386 2.868.386 5.523 0 10-4.145 10-9.259C22 6.145 17.523 2 12 2zm1.007 12.463l-2.546-2.716-4.969 2.716 5.466-5.802 2.608 2.716 4.907-2.716-5.466 5.802z" fill="url(#msgGrad)"/>
+                                        </svg>
+                                    </span>
+                                    <span class="ec-channel-pill">Fastest Reply</span>
+                                </div>
+                                <div class="ec-channel-title">Messenger</div>
+                                <p class="ec-channel-desc">
+                                    Chat with our front desk on Facebook Messenger. Your inquiry details are copied automatically so you can paste &amp; send right away.
+                                </p>
+                                <div class="ec-channel-actions">
+                                    <button type="button" id="btnSendMessenger" class="ec-ch-btn is-messenger">
+                                        <i class="bi bi-messenger" aria-hidden="true"></i> Chat on Messenger
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. DIRECT CALL (SMART & GLOBE) -->
+                        <div class="col-sm-6">
+                            <div class="ec-channel-card">
+                                <div class="ec-channel-top">
+                                    <span class="ec-channel-icon is-call" aria-hidden="true">
+                                        <i class="bi bi-telephone-outbound-fill"></i>
+                                    </span>
+                                    <span class="ec-channel-pill">24/7 Front Desk</span>
+                                </div>
+                                <div class="ec-channel-title">Direct Call</div>
+                                <p class="ec-channel-desc">
+                                    Need urgent same-day check-in or airport pick-up coordination? Call our Smart or Globe hotlines anytime.
+                                </p>
+                                <div class="ec-channel-actions" id="directCallBtns"></div>
+                            </div>
+                        </div>
+
+                        <!-- 3. TEXT / SMS -->
+                        <div class="col-sm-6">
+                            <div class="ec-channel-card">
+                                <div class="ec-channel-top">
+                                    <span class="ec-channel-icon is-sms" aria-hidden="true">
+                                        <i class="bi bi-chat-left-text-fill"></i>
+                                    </span>
+                                    <span class="ec-channel-pill">Pre-Filled SMS</span>
+                                </div>
+                                <div class="ec-channel-title">Text / SMS</div>
+                                <p class="ec-channel-desc">
+                                    No mobile data? Send a quick text message directly to our Smart or Globe hotline with your room details ready.
+                                </p>
+                                <div class="ec-channel-actions" id="directSmsBtns"></div>
+                            </div>
+                        </div>
+
+                        <!-- 4. GMAIL / EMAIL -->
+                        <div class="col-sm-6">
+                            <div class="ec-channel-card">
+                                <div class="ec-channel-top">
+                                    <span class="ec-channel-icon is-gmail" aria-hidden="true">
+                                        <!-- Official Gmail Envelope SVG -->
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h.6L12 9.15 18.9 4h.6A2.5 2.5 0 0 1 22 6.5V18a2 2 0 0 1-2 2h-2.5v-8.85L12 15.3l-5.5-4.15V20H4a2 2 0 0 1-2-2V6.5z" fill="#EA4335"/>
+                                            <path d="M2 6.5V18a2 2 0 0 0 2 2h2.5v-8.85L2 7.75V6.5z" fill="#4285F4"/>
+                                            <path d="M22 6.5V18a2 2 0 0 1-2 2h-2.5v-8.85L22 7.75V6.5z" fill="#34A853"/>
+                                            <path d="M18.9 4L12 9.15 5.1 4h13.8z" fill="#FBBC05" opacity="0.2"/>
+                                        </svg>
+                                    </span>
+                                    <span class="ec-channel-pill">Formal / Events</span>
+                                </div>
+                                <div class="ec-channel-title">Gmail / Email</div>
+                                <p class="ec-channel-desc">
+                                    Best for corporate bookings, official quotations, and Function Hall inquiries. Sent straight to <strong id="gmailAddrLabel">enchotelofficial@gmail.com</strong>.
+                                </p>
+                                <div class="ec-channel-actions">
+                                    <a href="#" id="btnSendGmail" target="_blank" rel="noopener noreferrer" class="ec-ch-btn is-gmail">
+                                        <i class="bi bi-envelope-fill" aria-hidden="true"></i> Open Gmail
+                                    </a>
+                                    <a href="#" id="btnSendMailto" class="ec-ch-btn is-subtle" title="Open default email app">
+                                        <i class="bi bi-send" aria-hidden="true"></i> Mail App
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div id="ecCopyToast" class="ec-copy-toast" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Optional Quick Inquiry Message Builder -->
+            <div class="col-lg-5">
+                <div class="ec-contact-panel h-100 d-flex flex-column ec-reveal">
+                    <div class="mb-3">
+                        <span class="ec-panel-eyebrow mb-2">
+                            <i class="bi bi-sliders" aria-hidden="true"></i> Optional Helper
+                        </span>
+                        <h4 class="fw-bold h-font mb-1">Quick Inquiry Details</h4>
+                        <p class="ec-panel-sub mb-0">
+                            Fill in any details below to auto-fill your SMS, Gmail, or Messenger message.
+                        </p>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-12">
+                            <label for="inq_subject" class="ec-builder-label">Inquiry Type / Room</label>
+                            <select id="inq_subject" class="form-select ec-builder-input shadow-none">
+                                <option value="Room Reservation Inquiry">General Room Inquiry</option>
+                                <option value="Single Room (₱1,440/night)">Single Room (₱1,440 / night)</option>
+                                <option value="Double Room (₱2,440/night)">Double Room (₱2,440 / night)</option>
+                                <option value="Triple Room (₱3,300/night)">Triple Room (₱3,300 / night)</option>
+                                <option value="Family Room (₱5,000/night)">Family Room (₱5,000 / night)</option>
+                                <option value="Function Hall Inquiry">Function Hall Inquiry</option>
+                                <option value="Airport Transfer / Pet Policy Inquiry">Airport Transfer / Pet Policy</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label for="inq_check_in" class="ec-builder-label">Check-in</label>
+                            <input type="date" id="inq_check_in" class="form-control ec-builder-input shadow-none">
+                        </div>
+                        <div class="col-6">
+                            <label for="inq_check_out" class="ec-builder-label">Check-out</label>
+                            <input type="date" id="inq_check_out" class="form-control ec-builder-input shadow-none">
+                        </div>
+                        <div class="col-6">
+                            <label for="inq_guests" class="ec-builder-label">Guests</label>
+                            <input type="text" id="inq_guests" class="form-control ec-builder-input shadow-none" placeholder="e.g. 2 Adults, 1 Kid">
+                        </div>
+                        <div class="col-6">
+                            <label for="inq_pets" class="ec-builder-label">Bringing Pets?</label>
+                            <select id="inq_pets" class="form-select ec-builder-input shadow-none">
+                                <option value="No pets">No</option>
+                                <option value="Yes — Small Pet (₱500 fee)">Yes (Small Pet)</option>
+                                <option value="Yes — Big Pet (₱1,000 fee)">Yes (Big Pet)</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="inq_name" class="ec-builder-label">Your Name (Optional)</label>
+                            <input type="text" id="inq_name" class="form-control ec-builder-input shadow-none" placeholder="Juan Dela Cruz">
+                        </div>
+                        <div class="col-12">
+                            <label for="inq_notes" class="ec-builder-label">Special Request / Notes</label>
+                            <textarea id="inq_notes" rows="2" class="form-control ec-builder-input shadow-none" placeholder="Airport pickup time, extra bed, late check-in, etc."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto">
+                        <div class="d-flex align-items-center justify-content-between mb-1">
+                            <span class="ec-builder-label mb-0">Ready-to-Send Preview</span>
+                            <button type="button" id="btnCopyMessage" class="btn btn-sm p-0 border-0 shadow-none" style="color: #f3da7b; font-size: 0.78rem; font-weight: 600;">
+                                <i class="bi bi-clipboard-check me-1"></i>Copy Text
+                            </button>
+                        </div>
+                        <div id="inqPreviewBox" class="ec-preview-box"></div>
+                    </div>
+                </div>
+            </div>
+
         </div>
+    </section>
+
+    <!-- Location Map & Hotel Info -->
+    <section class="container my-5 px-3 px-md-4">
+        <div class="ec-reveal text-center mb-4">
+            <h2 class="fw-bold h-font mb-1">FIND US IN LAOAG CITY</h2>
+            <div class="h-line mb-2"></div>
+            <p class="text-muted small mb-0">Along Airport Road, Brgy. 47 Bengcag (Near Northwestern University &amp; Laoag International Airport)</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-8">
+                <div class="card rounded-4 shadow-sm p-2 h-100 d-flex flex-column ec-reveal">
+                    <iframe id="contactMapFrame" class="contact-map-frame flex-grow-1" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" title="E & C Hotel Location Map"></iframe>
+                    <div class="d-flex flex-wrap gap-2 p-2 pt-3" id="contactDirectionsBar"></div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card rounded-4 shadow-sm h-100 ec-reveal">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between" id="contactInfoCard"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="container my-5 pb-3 px-3 px-md-4">
+        <div class="ec-reveal text-center mb-4">
+            <h2 class="fw-bold h-font mb-1">FREQUENTLY ASKED QUESTIONS</h2>
+            <div class="h-line mb-2"></div>
+            <p class="text-muted small mb-0">Quick answers on check-in times, breakfast inclusions, pet fees, and Function Hall reservations.</p>
+        </div>
+        <div class="mx-auto ec-reveal" style="max-width: 860px;" id="ecFaqContainer"></div>
     </section>
 
     <div id="site-footer"></div>
@@ -147,210 +563,230 @@
             const { escapeHtml, formatPhoneLinks, getDirectionsUrls, renderFaqAccordion, renderHeader, renderFooter } = window.EC_UI;
             const S = window.EC_SITE;
             const h = S.hotel;
+            const p = h.policies;
             const dirs = getDirectionsUrls();
 
             renderHeader('contact.html');
             renderFooter();
             renderFaqAccordion('ecFaqContainer');
 
-            const primaryTel = h.phones[0].replace(/[^0-9+]/g, '');
+            const phone1 = h.phones[0] || '0947-470-2028';
+            const phone2 = h.phones[1] || '0917-555-1238';
+            const clean1 = phone1.replace(/[^0-9+]/g, '');
+            const clean2 = phone2.replace(/[^0-9+]/g, '');
+            const emailAddr = h.email || 'enchotelofficial@gmail.com';
             const messengerHref = (h.messengerUrl || '').trim();
-            const accessKey = (h.web3formsAccessKey || '').trim();
 
-            let socialBtns = '';
-            if (messengerHref) socialBtns += `<a href="${escapeHtml(messengerHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark shadow-none"><i class="bi bi-messenger me-1"></i> Messenger</a>`;
-            if (h.social.facebook) socialBtns += `<a href="${escapeHtml(h.social.facebook)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark shadow-none"><i class="bi bi-facebook me-1"></i> Facebook</a>`;
-            if (h.social.instagram) socialBtns += `<a href="${escapeHtml(h.social.instagram)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark shadow-none"><i class="bi bi-instagram me-1"></i> Instagram</a>`;
-            if (h.social.twitter) socialBtns += `<a href="${escapeHtml(h.social.twitter)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark shadow-none"><i class="bi bi-twitter-x me-1"></i> Twitter / X</a>`;
+            document.getElementById('gmailAddrLabel').textContent = emailAddr;
+
+            // Direct Call buttons (Smart & Globe)
+            document.getElementById('directCallBtns').innerHTML = `
+                <a href="tel:${escapeHtml(clean1)}" class="ec-ch-btn is-call">
+                    <i class="bi bi-telephone-fill" aria-hidden="true"></i> Smart
+                </a>
+                <a href="tel:${escapeHtml(clean2)}" class="ec-ch-btn is-subtle">
+                    <i class="bi bi-telephone-fill" aria-hidden="true"></i> Globe
+                </a>`;
+
+            // SMS Buttons container
+            document.getElementById('directSmsBtns').innerHTML = `
+                <a href="sms:${escapeHtml(clean1)}" id="btnSmsSmart" class="ec-ch-btn is-sms">
+                    <i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Text Smart
+                </a>
+                <a href="sms:${escapeHtml(clean2)}" id="btnSmsGlobe" class="ec-ch-btn is-subtle">
+                    <i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Text Globe
+                </a>`;
+
+            // Builder Inputs
+            const subjectEl = document.getElementById('inq_subject');
+            const inEl = document.getElementById('inq_check_in');
+            const outEl = document.getElementById('inq_check_out');
+            const guestsEl = document.getElementById('inq_guests');
+            const petsEl = document.getElementById('inq_pets');
+            const nameEl = document.getElementById('inq_name');
+            const notesEl = document.getElementById('inq_notes');
+            const previewEl = document.getElementById('inqPreviewBox');
+            const toastEl = document.getElementById('ecCopyToast');
+
+            // Setup min dates
+            const formatISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            inEl.min = formatISO(today);
+            outEl.min = formatISO(tomorrow);
+
+            // Auto-fill from URL parameters (from index.html, rooms.html, facilities.html, room_details.html)
+            const params = new URLSearchParams(window.location.search);
+            const paramRoom = params.get('room') || params.get('subject') || '';
+            if (paramRoom) {
+                const match = Array.from(subjectEl.options).find(opt =>
+                    opt.value.toLowerCase().includes(paramRoom.toLowerCase())
+                );
+                if (match) {
+                    subjectEl.value = match.value;
+                } else {
+                    const customOpt = new Option(paramRoom, paramRoom, true, true);
+                    subjectEl.add(customOpt);
+                }
+            }
+            if (params.get('check_in')) inEl.value = params.get('check_in');
+            if (params.get('check_out')) outEl.value = params.get('check_out');
+
+            const adults = params.get('adults');
+            const children = params.get('children');
+            if (adults || children) {
+                const parts = [];
+                if (adults && Number(adults) > 0) parts.push(`${adults} Adult${Number(adults) > 1 ? 's' : ''}`);
+                if (children && Number(children) > 0) parts.push(`${children} Child${Number(children) > 1 ? 'ren' : ''}`);
+                guestsEl.value = parts.join(', ');
+            }
+            if (params.get('pet_friendly') === '1') {
+                petsEl.value = 'Yes — Small Pet (₱500 fee)';
+            }
+
+            let toastTimer = null;
+            function showToast(msg) {
+                toastEl.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>${escapeHtml(msg)}`;
+                toastEl.classList.add('is-shown');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove('is-shown'), 4200);
+            }
+
+            function buildInquiryPayload() {
+                const subject = subjectEl.value || 'Room Reservation Inquiry';
+                const lines = [
+                    `Hello E & C Hotel! I would like to inquire about: ${subject}.`
+                ];
+                if (inEl.value || outEl.value) {
+                    lines.push(`Dates: ${inEl.value || 'TBD'} to ${outEl.value || 'TBD'}`);
+                }
+                if (guestsEl.value.trim()) {
+                    lines.push(`Guests: ${guestsEl.value.trim()}`);
+                }
+                if (petsEl.value && petsEl.value !== 'No pets') {
+                    lines.push(`Pets: ${petsEl.value}`);
+                }
+                if (notesEl.value.trim()) {
+                    lines.push(`Notes: ${notesEl.value.trim()}`);
+                }
+                if (nameEl.value.trim()) {
+                    lines.push(`Name: ${nameEl.value.trim()}`);
+                }
+                return {
+                    subject: `[E & C Hotel Inquiry] ${subject}`,
+                    body: lines.join('\n')
+                };
+            }
+
+            function syncDirectLinks() {
+                const { subject, body } = buildInquiryPayload();
+                previewEl.textContent = body;
+
+                // SMS separator differs on iOS (&) vs Android (?)
+                const smsSep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?';
+                const encodedBody = encodeURIComponent(body);
+                const encodedSubj = encodeURIComponent(subject);
+
+                document.getElementById('btnSmsSmart').href = `sms:${clean1}${smsSep}body=${encodedBody}`;
+                document.getElementById('btnSmsGlobe').href = `sms:${clean2}${smsSep}body=${encodedBody}`;
+
+                // Gmail web compose + Mailto fallback
+                const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddr)}&su=${encodedSubj}&body=${encodedBody}`;
+                const mailtoUrl = `mailto:${emailAddr}?subject=${encodedSubj}&body=${encodedBody}`;
+                document.getElementById('btnSendGmail').href = gmailUrl;
+                document.getElementById('btnSendMailto').href = mailtoUrl;
+            }
+
+            async function copyText(text) {
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(text);
+                        return true;
+                    }
+                } catch (e) {}
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                return true;
+            }
+
+            // Messenger button: auto-copy inquiry text + open Messenger
+            document.getElementById('btnSendMessenger').addEventListener('click', async function () {
+                const { body } = buildInquiryPayload();
+                await copyText(body);
+
+                if (messengerHref) {
+                    showToast('Inquiry details copied! Paste & send inside Messenger.');
+                    window.open(messengerHref, '_blank', 'noopener,noreferrer');
+                } else {
+                    showToast('Inquiry copied! Add your Facebook Page m.me link in js/site.js (messengerUrl) to auto-open chat.');
+                }
+            });
+
+            // Copy Text button
+            document.getElementById('btnCopyMessage').addEventListener('click', async function () {
+                const { body } = buildInquiryPayload();
+                await copyText(body);
+                showToast('Inquiry text copied to clipboard!');
+            });
+
+            inEl.addEventListener('change', function () {
+                if (inEl.value) {
+                    const dt = new Date(inEl.value + 'T00:00:00');
+                    dt.setDate(dt.getDate() + 1);
+                    const minOut = formatISO(dt);
+                    outEl.min = minOut;
+                    if (!outEl.value || outEl.value <= inEl.value) outEl.value = minOut;
+                }
+                syncDirectLinks();
+            });
+
+            [subjectEl, outEl, guestsEl, petsEl, nameEl, notesEl].forEach(el => {
+                el.addEventListener('input', syncDirectLinks);
+                el.addEventListener('change', syncDirectLinks);
+            });
+
+            syncDirectLinks();
+
+            // Map + Directions + Info Card
+            document.getElementById('contactMapFrame').src = h.gmapSrc;
+            document.getElementById('contactDirectionsBar').innerHTML = `
+                <a href="${escapeHtml(dirs.googleMaps)}" target="_blank" rel="noopener noreferrer"
+                   class="btn btn-sm btn-outline-dark ec-dir-btn flex-fill shadow-none py-2">
+                    <i class="bi bi-map-fill"></i> Get Directions (Google Maps)
+                </a>
+                <a href="${escapeHtml(dirs.waze)}" target="_blank" rel="noopener noreferrer"
+                   class="btn btn-sm btn-outline-dark ec-dir-btn flex-fill shadow-none py-2">
+                    <i class="bi bi-sign-turn-right-fill"></i> Navigate via Waze
+                </a>`;
 
             document.getElementById('contactInfoCard').innerHTML = `
-                <iframe class="contact-map-frame mb-3" src="${escapeHtml(h.gmapSrc)}" loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade" title="Hotel Location Map"></iframe>
-
-                <div class="d-flex flex-wrap gap-2 mb-4">
-                    <a href="${escapeHtml(dirs.googleMaps)}" target="_blank" rel="noopener noreferrer"
-                       class="btn btn-sm btn-outline-dark ec-dir-btn flex-fill shadow-none py-2">
-                        <i class="bi bi-map-fill"></i> Google Maps
-                    </a>
-                    <a href="${escapeHtml(dirs.waze)}" target="_blank" rel="noopener noreferrer"
-                       class="btn btn-sm btn-outline-dark ec-dir-btn flex-fill shadow-none py-2">
-                        <i class="bi bi-sign-turn-right-fill"></i> Open in Waze
-                    </a>
+                <div>
+                    <h5 class="fw-bold h-font mb-3">Front Desk &amp; Location</h5>
+                    <div class="small mb-3">
+                        <div class="fw-semibold mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Address</div>
+                        <div class="text-muted">${escapeHtml(h.address)}</div>
+                    </div>
+                    <div class="small mb-3">
+                        <div class="fw-semibold mb-1"><i class="bi bi-telephone-fill text-warning me-2"></i>24/7 Hotlines</div>
+                        <div>${formatPhoneLinks('text-decoration-none text-dark fw-medium')}</div>
+                    </div>
+                    <div class="small mb-3">
+                        <div class="fw-semibold mb-1"><i class="bi bi-envelope-fill text-warning me-2"></i>Email</div>
+                        <div><a href="mailto:${escapeHtml(emailAddr)}" class="text-decoration-none text-dark fw-medium">${escapeHtml(emailAddr)}</a></div>
+                    </div>
                 </div>
-
-                <h6 class="fw-bold mb-1">Address</h6>
-                <a href="${escapeHtml(dirs.googleMaps)}" target="_blank" rel="noopener noreferrer"
-                   class="d-inline-block text-decoration-none text-dark small mb-3">
-                    <i class="bi bi-geo-alt-fill text-warning me-1"></i>${escapeHtml(h.address)}
-                </a>
-
-                <h6 class="fw-bold mb-1">Call Us</h6>
-                <div class="small mb-3">
-                    <i class="bi bi-telephone-fill text-warning me-1"></i>${formatPhoneLinks('text-decoration-none text-dark fw-medium')}
-                </div>
-
-                <h6 class="fw-bold mb-1">Email</h6>
-                <a href="mailto:${escapeHtml(h.email)}" class="d-inline-block text-decoration-none text-dark small mb-3">
-                    <i class="bi bi-envelope-fill text-warning me-1"></i>${escapeHtml(h.email)}
-                </a>
-
-                <h6 class="fw-bold mb-2">Direct Chat &amp; Socials</h6>
-                ${socialBtns ? `<div class="d-flex flex-wrap gap-2">${socialBtns}</div>` : '<p class="text-muted small mb-0">Call or send an inquiry anytime for room availability and Function Hall bookings.</p>'}
-            `;
-
-            const params = new URLSearchParams(window.location.search);
-            const subjInput = document.getElementById('contact_subject');
-            const msgInput = document.getElementById('contact_message');
-
-            if (params.get('subject')) {
-                subjInput.value = params.get('subject');
-            } else if (params.get('room')) {
-                const roomName = params.get('room');
-                subjInput.value = `Room Inquiry: ${roomName}`;
-                const lines = [`Hello! I would like to inquire about availability for ${roomName}.`];
-                if (params.get('check_in') && params.get('check_out')) {
-                    lines.push(`Dates: ${params.get('check_in')} (2:00 PM) to ${params.get('check_out')} (12:00 NN)`);
-                }
-                if (params.get('adults') || params.get('children')) {
-                    lines.push(`Guests: ${params.get('adults') || 1} Adult(s), ${params.get('children') || 0} Child(ren)`);
-                }
-                const extraBeds = parseInt(params.get('extra_beds'), 10) || 0;
-                if (extraBeds > 0) lines.push(`Extra Bed w/ Breakfast: ${extraBeds}`);
-
-                const smallPets = parseInt(params.get('small_pets'), 10) || 0;
-                const bigPets = parseInt(params.get('big_pets'), 10) || 0;
-                if (smallPets > 0 || bigPets > 0) {
-                    lines.push(`Pets: ${smallPets} Small Pet(s), ${bigPets} Big Pet(s)`);
-                }
-                if (params.get('estimate')) {
-                    lines.push(`Estimated Total: ${params.get('estimate')}`);
-                }
-                msgInput.value = lines.join('\n');
-            }
-
-            const formEl = document.getElementById('staticContactForm');
-            const statusBox = document.getElementById('contactFormStatus');
-            const submitBtn = document.getElementById('contactSubmitBtn');
-
-            function showFallbackOptions(titleText, subject, fullBody, alertStyle) {
-                const mailtoHref = `mailto:${encodeURIComponent(h.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
-                statusBox.innerHTML = `
-                    <div class="alert ${alertStyle} small rounded-3 mb-3" role="alert">
-                        <div class="fw-semibold mb-2"><i class="bi bi-check-circle-fill me-1"></i> ${escapeHtml(titleText)}</div>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a href="${escapeHtml(mailtoHref)}" class="btn btn-sm custom-bg text-white shadow-none">
-                                <i class="bi bi-envelope-fill me-1"></i> Open Email App
-                            </a>
-                            <button type="button" id="copyInquiryBtn" class="btn btn-sm btn-outline-dark shadow-none">
-                                <i class="bi bi-clipboard me-1"></i> Copy Inquiry
-                            </button>
-                            ${messengerHref ? `
-                                <a href="${escapeHtml(messengerHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark shadow-none">
-                                    <i class="bi bi-messenger me-1"></i> Messenger
-                                </a>` : ''}
-                            <a href="tel:${escapeHtml(primaryTel)}" class="btn btn-sm btn-outline-dark shadow-none">
-                                <i class="bi bi-telephone-fill me-1"></i> Call Front Desk
-                            </a>
-                        </div>
-                    </div>`;
-
-                const copyBtn = document.getElementById('copyInquiryBtn');
-                if (copyBtn) {
-                    copyBtn.addEventListener('click', function () {
-                        navigator.clipboard.writeText(`Subject: ${subject}\n${fullBody}`).then(() => {
-                            copyBtn.innerHTML = '<i class="bi bi-check2 me-1"></i> Copied!';
-                            setTimeout(() => { copyBtn.innerHTML = '<i class="bi bi-clipboard me-1"></i> Copy Inquiry'; }, 2000);
-                        });
-                    });
-                }
-            }
-
-            formEl.addEventListener('submit', async function (e) {
-                e.preventDefault();
-                if (document.getElementById('contact_botcheck').checked) return;
-
-                const name = document.getElementById('contact_name').value.trim();
-                const phone = document.getElementById('contact_phone').value.trim();
-                const email = document.getElementById('contact_email').value.trim();
-                const subject = subjInput.value.trim();
-                const message = msgInput.value.trim();
-
-                const fullBody = [
-                    `Name: ${name}`,
-                    phone ? `Mobile: ${phone}` : '',
-                    `Email: ${email}`,
-                    '',
-                    message
-                ].filter((line, idx) => line !== '' || idx === 3).join('\n');
-
-                if (accessKey) {
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>SENDING...';
-
-                    try {
-                        const resp = await fetch('https://api.web3forms.com/submit', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Accept': 'application/json'
-                            },
-                            body: JSON.stringify({
-                                access_key: accessKey,
-                                from_name: `${h.name} Website`,
-                                subject: `[Website Inquiry] ${subject}`,
-                                name: name,
-                                email: email,
-                                phone: phone || 'Not provided',
-                                message: message
-                            })
-                        });
-                        const data = await resp.json();
-
-                        if (resp.ok && data.success) {
-                            formEl.reset();
-                            statusBox.innerHTML = `
-                                <div class="alert alert-success small rounded-3 mb-3" role="alert">
-                                    <div class="fw-semibold mb-1"><i class="bi bi-check-circle-fill me-1"></i> Inquiry sent successfully!</div>
-                                    <p class="mb-2">Thank you, ${escapeHtml(name)}. We received your message and our front desk will get back to you shortly.</p>
-                                    <div class="d-flex flex-wrap gap-2">
-                                        <a href="tel:${escapeHtml(primaryTel)}" class="btn btn-sm btn-outline-dark shadow-none">
-                                            <i class="bi bi-telephone-fill me-1"></i> Call Front Desk
-                                        </a>
-                                        ${messengerHref ? `
-                                            <a href="${escapeHtml(messengerHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark shadow-none">
-                                                <i class="bi bi-messenger me-1"></i> Chat on Messenger
-                                            </a>` : ''}
-                                    </div>
-                                </div>`;
-                        } else {
-                            showFallbackOptions(
-                                'Direct delivery had an issue — send immediately via email, copy, or call below:',
-                                subject,
-                                fullBody,
-                                'alert-warning'
-                            );
-                        }
-                    } catch (err) {
-                        showFallbackOptions(
-                            'Could not reach mail server right now — send immediately via email, copy, or call below:',
-                            subject,
-                            fullBody,
-                            'alert-warning'
-                        );
-                    } finally {
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = '<i class="bi bi-send me-1"></i> SEND INQUIRY';
-                    }
-                    return;
-                }
-
-                showFallbackOptions(
-                    `Your inquiry is ready to send to ${h.email}!`,
-                    subject,
-                    fullBody,
-                    'alert-success'
-                );
-            });
+                <div class="pt-3 border-top border-warning border-opacity-25 small">
+                    <div class="fw-semibold mb-1"><i class="bi bi-clock text-warning me-2"></i>Standard Hours</div>
+                    <div class="text-muted">Check-in: ${escapeHtml(p.checkIn)} &bull; Check-out: ${escapeHtml(p.checkOut)}</div>
+                    <div class="text-muted">Early / Late Check-out: ₱${p.earlyLateFeePerHour}/hr</div>
+                </div>`;
         });
     </script>
 </body>

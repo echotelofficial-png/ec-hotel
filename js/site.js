@@ -18,7 +18,7 @@
             logoFallback: './images/ec_logo_2.png',
 
             // === CONVERSION SETTINGS ===
-            messengerUrl: '',
+            messengerUrl: 'https://m.me/echotelofficial',
             web3formsAccessKey: '',
             mapCoords: {
                 lat: 18.186473,
