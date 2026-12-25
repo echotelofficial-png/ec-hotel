@@ -211,7 +211,7 @@
             { id: 11, name: 'Toiletries',           bi_icon: 'bi-droplet-fill',     icon_url: 'images/features/star-fill.svg', description: 'Complimentary bath essentials and toiletries replenished for guest comfort.' }
         ],
 
-        // 4 Official Room Types & Rates
+        // 4 Official Room Types & Rates (with Featured Badges)
         rooms: [
             {
                 id: 1,
@@ -352,7 +352,7 @@
         ]
     };
 
-    // Global Contrast, Editorial Frosted Glass Navbar + Slim Top Bar + Mobile Offcanvas Drawer, FAB, FAQ, Gallery & Scroll-Reveal Styles
+    // Global Contrast, Editorial Frosted Glass Navbar, Mobile Drawer, Desktop FAB, Sticky Mobile CTA Bar, FAQ, Gallery & Scroll-Reveal Styles
     function injectGlobalStyles() {
         if (document.getElementById('ec-global-ui-styles')) return;
         const st = document.createElement('style');
@@ -414,13 +414,8 @@
                 font-weight: 500;
                 transition: color 0.18s ease;
             }
-            .ec-topbar a:hover {
-                color: #f3da7b;
-            }
-            .ec-topbar-sep {
-                opacity: 0.35;
-                color: #d4af37;
-            }
+            .ec-topbar a:hover { color: #f3da7b; }
+            .ec-topbar-sep { opacity: 0.35; color: #d4af37; }
             .ec-topbar-pill {
                 display: inline-flex;
                 align-items: center;
@@ -466,15 +461,12 @@
                 border-bottom-color: rgba(181, 141, 34, 0.48);
                 box-shadow: 0 10px 26px rgba(45, 34, 10, 0.1);
             }
-
             .ec-ed-bar {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
                 gap: 16px;
             }
-
-            /* Brand: Circular Logo + Luxury Wordmark */
             .ec-ed-brand {
                 display: inline-flex;
                 align-items: center;
@@ -491,18 +483,9 @@
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
                 transition: width 0.25s ease, height 0.25s ease, transform 0.2s ease;
             }
-            .ec-ed-header.is-scrolled .ec-ed-brand-logo {
-                width: 38px;
-                height: 38px;
-            }
-            .ec-ed-brand:hover .ec-ed-brand-logo {
-                transform: scale(1.04);
-            }
-            .ec-ed-brand-text {
-                display: flex;
-                flex-direction: column;
-                line-height: 1.08;
-            }
+            .ec-ed-header.is-scrolled .ec-ed-brand-logo { width: 38px; height: 38px; }
+            .ec-ed-brand:hover .ec-ed-brand-logo { transform: scale(1.04); }
+            .ec-ed-brand-text { display: flex; flex-direction: column; line-height: 1.08; }
             .ec-ed-brand-name {
                 font-family: 'Playfair Display', Georgia, serif;
                 font-size: 1.08rem;
@@ -523,7 +506,6 @@
             html[data-theme="light"] .ec-ed-brand-name { color: #19150c; }
             html[data-theme="light"] .ec-ed-brand-loc { color: #8c6a14; }
 
-            /* Center Editorial Nav Links with Gold Underline */
             .ec-ed-links {
                 list-style: none;
                 display: flex;
@@ -558,16 +540,10 @@
                 transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
             }
             .ec-ed-link:hover,
-            .ec-ed-link.active {
-                color: #f3da7b;
-            }
-            .ec-ed-link.active {
-                font-weight: 600;
-            }
+            .ec-ed-link.active { color: #f3da7b; }
+            .ec-ed-link.active { font-weight: 600; }
             .ec-ed-link:hover::after,
-            .ec-ed-link.active::after {
-                transform: scaleX(1);
-            }
+            .ec-ed-link.active::after { transform: scaleX(1); }
             html[data-theme="light"] .ec-ed-link { color: #2c2618; }
             html[data-theme="light"] .ec-ed-link:hover,
             html[data-theme="light"] .ec-ed-link.active { color: #7c5e12; }
@@ -575,7 +551,6 @@
                 background: linear-gradient(90deg, #b58c24 0%, #7c5e12 100%);
             }
 
-            /* Right Utilities & CTA */
             .ec-ed-actions {
                 display: inline-flex;
                 align-items: center;
@@ -693,10 +668,7 @@
                 border-left: 3px solid transparent;
                 transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
             }
-            .ec-drawer-link:hover {
-                background: rgba(212, 175, 55, 0.12);
-                color: #f3da7b;
-            }
+            .ec-drawer-link:hover { background: rgba(212, 175, 55, 0.12); color: #f3da7b; }
             .ec-drawer-link.active {
                 background: rgba(212, 175, 55, 0.18);
                 color: #f3da7b;
@@ -763,7 +735,6 @@
             }
             .ec-gal-nav.prev { left: 12px; }
             .ec-gal-nav.next { right: 12px; }
-
             .ec-gal-caption-bar {
                 position: absolute;
                 left: 12px;
@@ -811,24 +782,17 @@
                 cursor: pointer;
                 transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             }
-            .ec-gal-thumb:hover {
-                opacity: 0.92;
-                transform: translateY(-2px);
-            }
+            .ec-gal-thumb:hover { opacity: 0.92; transform: translateY(-2px); }
             .ec-gal-thumb.active {
                 opacity: 1;
                 border-color: #d4af37;
                 box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28);
             }
-            .ec-gal-thumb img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-            }
+            .ec-gal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-            /* === FLOATING QUICK-INQUIRE WIDGET (CONVERSION FAB) === */
-            body.ec-is-loading #ec-quick-fab {
+            /* === FLOATING QUICK-INQUIRE WIDGET (DESKTOP & TABLET) === */
+            body.ec-is-loading #ec-quick-fab,
+            body.ec-is-loading #ec-mobile-bar {
                 opacity: 0 !important;
                 pointer-events: none !important;
             }
@@ -954,10 +918,7 @@
                 transition: transform 0.2s ease, filter 0.2s ease;
                 animation: ecFabPulse 2.8s infinite;
             }
-            .ec-fab-trigger:hover {
-                transform: translateY(-2px);
-                filter: brightness(1.06);
-            }
+            .ec-fab-trigger:hover { transform: translateY(-2px); filter: brightness(1.06); }
             #ec-quick-fab.is-open .ec-fab-trigger {
                 animation: none;
                 background: #141414;
@@ -968,6 +929,150 @@
                 0%   { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(212, 175, 55, 0.5); }
                 70%  { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 14px rgba(212, 175, 55, 0); }
                 100% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(212, 175, 55, 0); }
+            }
+
+            /* === STICKY MOBILE QUICK-ACTION BAR (CALL | MESSAGE | BOOK NOW) === */
+            #ec-mobile-bar {
+                display: none;
+                transition: opacity 0.25s ease;
+            }
+            @media (max-width: 767.98px) {
+                body {
+                    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+                }
+                #ec-quick-fab {
+                    display: none !important;
+                }
+                #ec-mobile-bar {
+                    display: block;
+                    position: fixed;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    z-index: 1035;
+                    background: rgba(11, 11, 14, 0.94);
+                    backdrop-filter: blur(18px);
+                    -webkit-backdrop-filter: blur(18px);
+                    border-top: 1px solid rgba(212, 175, 55, 0.45);
+                    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.48);
+                    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+                }
+                html[data-theme="light"] #ec-mobile-bar {
+                    background: rgba(255, 252, 245, 0.96);
+                    border-top-color: rgba(181, 141, 34, 0.45);
+                    box-shadow: 0 -8px 24px rgba(45, 34, 10, 0.14);
+                }
+                .ec-mbar-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr 1.25fr;
+                    gap: 8px;
+                    align-items: stretch;
+                    max-width: 520px;
+                    margin: 0 auto;
+                }
+                .ec-mbar-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                    height: 46px;
+                    padding: 0 10px;
+                    border-radius: 12px;
+                    font-size: 0.82rem;
+                    font-weight: 600;
+                    text-decoration: none;
+                    color: #f5f0e1;
+                    background: rgba(255, 255, 255, 0.06);
+                    border: 1px solid rgba(212, 175, 55, 0.36);
+                    cursor: pointer;
+                    white-space: nowrap;
+                    transition: background-color 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+                }
+                .ec-mbar-btn i {
+                    font-size: 0.96rem;
+                    color: #e8cc6b;
+                }
+                .ec-mbar-btn:active { transform: scale(0.97); }
+                .ec-mbar-btn.is-active {
+                    background: rgba(212, 175, 55, 0.2);
+                    border-color: #f3da7b;
+                    color: #f3da7b;
+                }
+                html[data-theme="light"] .ec-mbar-btn {
+                    color: #1f1a10;
+                    background: #ffffff;
+                    border-color: rgba(181, 141, 34, 0.42);
+                }
+                html[data-theme="light"] .ec-mbar-btn i { color: #7c5e12; }
+                html[data-theme="light"] .ec-mbar-btn.is-active {
+                    background: rgba(212, 175, 55, 0.2);
+                    border-color: #8c6a14;
+                }
+                .ec-mbar-btn.is-book {
+                    background: linear-gradient(135deg, #f3da7b 0%, #d4af37 58%, #b58c24 100%) !important;
+                    color: #0e0e10 !important;
+                    border: 1px solid rgba(255, 244, 196, 0.78) !important;
+                    box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+                    font-weight: 700;
+                }
+                .ec-mbar-btn.is-book i {
+                    color: #0e0e10 !important;
+                }
+
+                /* Slide-up Call Picker Sheet */
+                .ec-mbar-sheet {
+                    position: absolute;
+                    left: 12px;
+                    right: 12px;
+                    bottom: calc(100% + 10px);
+                    max-width: 420px;
+                    margin: 0 auto;
+                    padding: 12px;
+                    border-radius: 16px;
+                    background: rgba(14, 14, 18, 0.97);
+                    backdrop-filter: blur(18px);
+                    -webkit-backdrop-filter: blur(18px);
+                    border: 1px solid rgba(212, 175, 55, 0.55);
+                    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+                    transform: translateY(14px);
+                    opacity: 0;
+                    visibility: hidden;
+                    pointer-events: none;
+                    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease;
+                }
+                #ec-mobile-bar.is-call-open .ec-mbar-sheet {
+                    transform: translateY(0);
+                    opacity: 1;
+                    visibility: visible;
+                    pointer-events: auto;
+                }
+                html[data-theme="light"] .ec-mbar-sheet {
+                    background: rgba(255, 253, 248, 0.98);
+                    border-color: rgba(181, 141, 34, 0.55);
+                    box-shadow: 0 14px 34px rgba(45, 34, 10, 0.22);
+                }
+                .ec-mbar-sheet-head {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    letter-spacing: 0.1em;
+                    text-transform: uppercase;
+                    color: #e8cc6b;
+                    padding: 2px 4px 8px;
+                    margin-bottom: 8px;
+                    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+                }
+                html[data-theme="light"] .ec-mbar-sheet-head { color: #7c5e12; }
+                .ec-mbar-sheet-close {
+                    border: 0;
+                    background: transparent;
+                    color: inherit;
+                    font-size: 0.95rem;
+                    padding: 2px 6px;
+                    cursor: pointer;
+                }
             }
 
             /* Directions Action Buttons */
@@ -1068,10 +1173,7 @@
                             transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
                 will-change: opacity, transform;
             }
-            .ec-sr-ready.ec-sr-visible {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            .ec-sr-ready.ec-sr-visible { opacity: 1; transform: translateY(0); }
             @media (prefers-reduced-motion: reduce) {
                 .ec-sr-ready {
                     opacity: 1 !important;
@@ -1090,8 +1192,6 @@
                 .ec-ed-brand-name { font-size: 0.96rem; }
                 .ec-ed-brand-loc { font-size: 0.56rem; letter-spacing: 0.18em; }
                 .ec-ed-cta { padding: 7px 13px; font-size: 0.78rem; }
-                #ec-quick-fab { right: 14px; bottom: 16px; }
-                .ec-fab-trigger { height: 48px; padding: 0 16px 0 14px; font-size: 0.82rem; }
                 .ec-gal-thumb { width: 78px; height: 54px; }
             }
         `;
@@ -1346,7 +1446,6 @@
         <header id="site-header" class="ec-ed-header">
             <div class="container px-3 px-md-4">
                 <div class="ec-ed-bar">
-                    <!-- Left: Logo + Wordmark -->
                     <a class="ec-ed-brand" href="index.html" aria-label="E & C Hotel Home">
                         <img src="${h.logo}" alt="E & C Hotel Logo" class="ec-ed-brand-logo"
                              onerror="this.onerror=null;this.src='${h.logoFallback}';">
@@ -1356,12 +1455,10 @@
                         </span>
                     </a>
 
-                    <!-- Center: Editorial Links -->
                     <nav class="d-none d-lg-block" aria-label="Main Navigation">
                         <ul class="ec-ed-links">${desktopLinksHtml}</ul>
                     </nav>
 
-                    <!-- Right: Utilities + CTA + Mobile Drawer Trigger -->
                     <div class="ec-ed-actions">
                         <a href="tel:${escapeHtml(clean1)}" class="ec-ed-icon-btn d-none d-sm-inline-flex"
                            aria-label="Call Front Desk" title="Call ${escapeHtml(phone1)}">
@@ -1521,6 +1618,7 @@
         </h6>`;
 
         renderFloatingWidget();
+        renderMobileActionBar();
     }
 
     function renderFloatingWidget() {
@@ -1596,6 +1694,93 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && fab.classList.contains('is-open')) {
                 setOpen(false);
+            }
+        });
+    }
+
+    function renderMobileActionBar() {
+        if (document.getElementById('ec-mobile-bar')) return;
+
+        const h = EC_SITE.hotel;
+        const dirs = getDirectionsUrls();
+        const phone1 = h.phones[0] || '0947-470-2028';
+        const phone2 = h.phones[1] || '0917-555-1238';
+        const clean1 = phone1.replace(/[^0-9+]/g, '');
+        const clean2 = phone2.replace(/[^0-9+]/g, '');
+        const messengerHref = (h.messengerUrl || '').trim();
+
+        const msgHref = messengerHref ? messengerHref : `sms:${clean1}`;
+        const msgAttrs = messengerHref ? 'target="_blank" rel="noopener noreferrer"' : '';
+        const msgIcon = messengerHref ? 'bi-messenger' : 'bi-chat-dots-fill';
+
+        const bar = document.createElement('nav');
+        bar.id = 'ec-mobile-bar';
+        bar.setAttribute('aria-label', 'Mobile Quick Actions');
+        bar.innerHTML = `
+            <div class="ec-mbar-sheet" id="ecMbarCallSheet" role="dialog" aria-label="Call Front Desk">
+                <div class="ec-mbar-sheet-head">
+                    <span>24/7 Front Desk Hotline</span>
+                    <button type="button" class="ec-mbar-sheet-close" id="ecMbarSheetClose" aria-label="Close">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <a href="tel:${escapeHtml(clean1)}" class="ec-fab-item">
+                    <span class="ec-fab-item-icon"><i class="bi bi-telephone-fill" aria-hidden="true"></i></span>
+                    <span>Call Smart Hotline<small>${escapeHtml(phone1)}</small></span>
+                </a>
+                <a href="tel:${escapeHtml(clean2)}" class="ec-fab-item">
+                    <span class="ec-fab-item-icon"><i class="bi bi-telephone-fill" aria-hidden="true"></i></span>
+                    <span>Call Globe Hotline<small>${escapeHtml(phone2)}</small></span>
+                </a>
+                <a href="${escapeHtml(dirs.googleMaps)}" target="_blank" rel="noopener noreferrer" class="ec-fab-item">
+                    <span class="ec-fab-item-icon"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></span>
+                    <span>Google Maps Directions<small>Airport Rd, Brgy. 47 Bengcag</small></span>
+                </a>
+            </div>
+            <div class="ec-mbar-grid">
+                <button type="button" id="ecMbarCallBtn" class="ec-mbar-btn" aria-expanded="false" aria-controls="ecMbarCallSheet">
+                    <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                    <span>Call</span>
+                </button>
+                <a href="${escapeHtml(msgHref)}" ${msgAttrs} class="ec-mbar-btn">
+                    <i class="bi ${msgIcon}" aria-hidden="true"></i>
+                    <span>Message</span>
+                </a>
+                <a href="contact.html" class="ec-mbar-btn is-book">
+                    <i class="bi bi-calendar-check-fill" aria-hidden="true"></i>
+                    <span>Book Now</span>
+                </a>
+            </div>
+        `;
+        document.body.appendChild(bar);
+
+        const callBtn = document.getElementById('ecMbarCallBtn');
+        const closeBtn = document.getElementById('ecMbarSheetClose');
+
+        function setSheetOpen(open) {
+            bar.classList.toggle('is-call-open', open);
+            callBtn.classList.toggle('is-active', open);
+            callBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        callBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            setSheetOpen(!bar.classList.contains('is-call-open'));
+        });
+
+        closeBtn.addEventListener('click', function () {
+            setSheetOpen(false);
+        });
+
+        document.addEventListener('click', function (e) {
+            if (bar.classList.contains('is-call-open') && !bar.contains(e.target)) {
+                setSheetOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && bar.classList.contains('is-call-open')) {
+                setSheetOpen(false);
             }
         });
     }
@@ -1916,7 +2101,7 @@
         if (targetAttr && targetAttr !== '_self') return;
 
         const rawHref = (link.getAttribute('href') || '').trim();
-        if (!rawHref || rawHref.startsWith('#') || /^(mailto:|tel:|javascript:)/i.test(rawHref)) return;
+        if (!rawHref || rawHref.startsWith('#') || /^(mailto:|tel:|sms:|javascript:)/i.test(rawHref)) return;
 
         let dest;
         try {
@@ -1993,7 +2178,7 @@
         const staggerMap = new Map();
 
         nodes.forEach(function (el) {
-            if (el.closest('#ec-immersive-loader, #site-header, #ec-quick-fab, .modal, .offcanvas')) return;
+            if (el.closest('#ec-immersive-loader, #site-header, #ec-quick-fab, #ec-mobile-bar, .modal, .offcanvas')) return;
 
             if (el.dataset.ecSrPrepared !== '1') {
                 el.dataset.ecSrPrepared = '1';
