@@ -547,6 +547,13 @@
             </form>
         </div>
     </div>
+    <!-- Slide Indicator Dots + Gold Progress Bar -->
+        <div class="ec-hero-controls" id="heroControls" aria-label="Hero slide navigation">
+            <div class="ec-hero-dots" id="heroDots" role="tablist" aria-label="Select hero slide"></div>
+            <div class="ec-hero-progress-track" aria-hidden="true">
+                <div class="ec-hero-progress-fill" id="heroProgressFill"></div>
+            </div>
+        </div>
 </section>
 
     
@@ -670,14 +677,72 @@
             `).join('');
 
             const heroSlideEls = document.querySelectorAll('#heroSlidesInner .ec-hero-slide');
+            const heroDotsWrap = document.getElementById('heroDots');
+            const heroControlsWrap = document.getElementById('heroControls');
+            const progressFill = document.getElementById('heroProgressFill');
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (heroSlideEls.length > 1 && !prefersReduced) {
-                let currentSlide = 0;
-                setInterval(() => {
-                    heroSlideEls[currentSlide].classList.remove('active');
-                    currentSlide = (currentSlide + 1) % heroSlideEls.length;
-                    heroSlideEls[currentSlide].classList.add('active');
-                }, 5500);
+            const SLIDE_DURATION = 5500;
+
+            let currentSlide = 0;
+            let slideTimer = null;
+            let dotButtons = [];
+
+            function startProgressBar() {
+                if (!progressFill) return;
+                progressFill.style.transition = 'none';
+                progressFill.style.width = '0%';
+                void progressFill.offsetWidth; // force reflow para mag-restart nang malinis
+
+                if (prefersReduced) {
+                    progressFill.style.width = '100%';
+                    return;
+                }
+
+                requestAnimationFrame(() => {
+                    progressFill.style.transition = `width ${SLIDE_DURATION}ms linear`;
+                    progressFill.style.width = '100%';
+                });
+            }
+
+            function goToSlide(index, resetAuto = true) {
+                if (!heroSlideEls.length) return;
+                currentSlide = (index + heroSlideEls.length) % heroSlideEls.length;
+
+                heroSlideEls.forEach((el, i) => {
+                    el.classList.toggle('active', i === currentSlide);
+                });
+
+                dotButtons.forEach((btn, i) => {
+                    const active = i === currentSlide;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+
+                startProgressBar();
+
+                if (resetAuto && heroSlideEls.length > 1 && !prefersReduced) {
+                    clearInterval(slideTimer);
+                    slideTimer = setInterval(() => goToSlide(currentSlide + 1, false), SLIDE_DURATION);
+                }
+            }
+
+            if (heroSlideEls.length <= 1) {
+                if (heroControlsWrap) heroControlsWrap.style.display = 'none';
+            } else if (heroDotsWrap) {
+                heroDotsWrap.innerHTML = slides.map((_, idx) => `
+                    <button type="button"
+                            class="ec-hero-dot ${idx === 0 ? 'is-active' : ''}"
+                            role="tab"
+                            aria-label="Slide ${idx + 1} of ${slides.length}"
+                            aria-selected="${idx === 0 ? 'true' : 'false'}"></button>
+                `).join('');
+
+                dotButtons = Array.from(heroDotsWrap.querySelectorAll('.ec-hero-dot'));
+                dotButtons.forEach((btn, idx) => {
+                    btn.addEventListener('click', () => goToSlide(idx, true));
+                });
+
+                goToSlide(0, true);
             }
 
             const inEl = document.getElementById('idx_check_in');
