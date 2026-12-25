@@ -1,0 +1,487 @@
+/* =========================================================
+   E & C HOTEL — SPLIT ASYMMETRIC LUXURY HERO + TRUST STRIP
+   ========================================================= */
+
+.ec-hero-split {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 112px 0 52px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(212, 175, 55, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.10) 0%, transparent 38%),
+        #09090b;
+}
+
+.ec-hero-split-row {
+    min-height: calc(100svh - 210px);
+}
+
+/* Brand Logo & Location Badge */
+.ec-split-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(212, 175, 55, 0.88);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    flex-shrink: 0;
+}
+
+.ec-split-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: #f3da7b;
+    background: rgba(20, 20, 24, 0.72);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Typography */
+.ec-split-title {
+    font-size: clamp(2.05rem, 4.2vw, 3.55rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: #ffffff;
+}
+
+.ec-gold-text {
+    background: linear-gradient(135deg, #f3da7b 0%, #d4af37 55%, #b58c24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ec-split-subtitle {
+    max-width: 540px;
+    font-size: clamp(0.94rem, 1.25vw, 1.04rem);
+    line-height: 1.65;
+    color: rgba(245, 240, 225, 0.86);
+}
+
+/* Hero CTA Buttons */
+.ec-split-btn-primary {
+    background: linear-gradient(135deg, #d4af37 0%, #aa8222 100%);
+    color: #09090b !important;
+    border: none;
+    box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ec-split-btn-primary:hover {
+    color: #09090b !important;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(212, 175, 55, 0.4);
+}
+
+.ec-split-btn-outline {
+    background: rgba(20, 20, 24, 0.55);
+    color: #f5f0e1 !important;
+    border: 1px solid rgba(243, 218, 123, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ec-split-btn-outline:hover {
+    background: rgba(212, 175, 55, 0.2);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* Glassmorphism Quick-Booking Dock */
+.ec-split-glass-dock {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(20, 20, 24, 0.74);
+    border: 1px solid rgba(243, 218, 123, 0.35);
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.ec-split-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #f3da7b;
+}
+
+.ec-split-input {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    color-scheme: dark;
+}
+
+.ec-split-input:focus {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.22) !important;
+    color: #ffffff !important;
+}
+
+.ec-split-input option {
+    background-color: #141418;
+    color: #f5f0e1;
+}
+
+/* Right Column: Editorial Image Card Frame */
+.ec-split-media-frame {
+    position: relative !important;
+    width: 100% !important;
+    height: 540px !important;
+    border-radius: 26px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(212, 175, 55, 0.48);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    background-color: #121216;
+}
+
+.ec-split-slides {
+    position: absolute !important;
+    inset: -6% 0 !important; /* extra height para sa smooth contained parallax */
+    z-index: 0;
+    will-change: transform;
+}
+
+.ec-split-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0;
+    transition: opacity 1.1s ease-in-out;
+    pointer-events: none;
+}
+
+.ec-split-slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.ec-split-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block;
+    transform: scale(1.02);
+    will-change: transform;
+}
+
+.ec-split-slide.active .ec-split-img {
+    animation: ecSplitKenBurns 14s ease-in-out infinite alternate;
+}
+
+@keyframes ecSplitKenBurns {
+    from { transform: scale(1.02); }
+    to   { transform: scale(1.1); }
+}
+
+.ec-split-media-vignette {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 9, 11, 0.16) 0%,
+        rgba(9, 9, 11, 0.04) 55%,
+        rgba(9, 9, 11, 0.72) 100%
+    );
+    pointer-events: none;
+}
+
+/* Floating Starting Rate Pill */
+.ec-split-price-pill {
+    position: absolute !important;
+    top: 18px;
+    right: 18px;
+    z-index: 4;
+    padding: 9px 16px;
+    border-radius: 14px;
+    background: rgba(12, 12, 16, 0.78);
+    border: 1px solid rgba(243, 218, 123, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    text-align: right;
+    line-height: 1.2;
+}
+
+.ec-split-price-label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 225, 0.85);
+}
+
+.ec-split-price-val {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #f3da7b;
+}
+
+.ec-split-price-val small {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: #ffffff;
+}
+
+/* Slide Indicator Dots + Gold Progress Bar */
+.ec-split-controls {
+    position: absolute !important;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 4;
+    width: min(280px, 78%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.ec-split-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ec-split-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 1px solid rgba(243, 218, 123, 0.8);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+}
+
+.ec-split-dot:hover {
+    background: rgba(243, 218, 123, 0.7);
+    transform: scale(1.12);
+}
+
+.ec-split-dot.is-active {
+    width: 26px;
+    background: linear-gradient(90deg, #f3da7b 0%, #d4af37 100%);
+    border-color: #f3da7b;
+}
+
+.ec-split-progress-track {
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(245, 240, 225, 0.24);
+    overflow: hidden;
+}
+
+.ec-split-progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #b58c24 0%, #d4af37 50%, #f3da7b 100%);
+}
+
+/* Staggered Entrance Animation */
+.ec-stagger {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: ecSplitFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes ecSplitFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   QUICK TRUST STRIP
+   ========================================================= */
+.ec-trust-strip {
+    background: linear-gradient(90deg, #111114 0%, #171510 50%, #111114 100%);
+    border-top: 1px solid rgba(212, 175, 55, 0.32);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.32);
+    padding: 18px 0;
+}
+
+.ec-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    align-items: center;
+}
+
+.ec-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 4px;
+}
+
+.ec-trust-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    color: #f3da7b;
+    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ec-trust-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f5f0e1;
+    line-height: 1.2;
+}
+
+.ec-trust-sub {
+    font-size: 0.76rem;
+    color: rgba(245, 240, 225, 0.68);
+    line-height: 1.25;
+}
+
+/* =========================================================
+   LIGHT MODE SUPPORT
+   ========================================================= */
+html[data-theme="light"] .ec-hero-split {
+    background:
+        radial-gradient(circle at 12% 20%, rgba(212, 175, 55, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+        #f5efe1;
+}
+
+html[data-theme="light"] .ec-split-badge {
+    background: rgba(255, 255, 255, 0.82);
+    color: #7c5e16;
+    border-color: rgba(181, 140, 36, 0.45);
+}
+
+html[data-theme="light"] .ec-split-title {
+    color: #18140b;
+}
+
+html[data-theme="light"] .ec-split-subtitle {
+    color: #4f4634;
+}
+
+html[data-theme="light"] .ec-split-btn-outline {
+    background: rgba(255, 255, 255, 0.75);
+    color: #1c180e !important;
+    border-color: rgba(181, 140, 36, 0.7);
+}
+
+html[data-theme="light"] .ec-split-btn-outline:hover {
+    background: rgba(212, 175, 55, 0.18);
+    color: #111111 !important;
+}
+
+html[data-theme="light"] .ec-split-glass-dock {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(181, 140, 36, 0.42);
+    box-shadow: 0 14px 32px rgba(92, 72, 22, 0.12);
+}
+
+html[data-theme="light"] .ec-split-label {
+    color: #7c5e16;
+}
+
+html[data-theme="light"] .ec-split-input {
+    background-color: #ffffff !important;
+    border-color: rgba(181, 140, 36, 0.35) !important;
+    color: #1c180e !important;
+    color-scheme: light;
+}
+
+html[data-theme="light"] .ec-split-input option {
+    background-color: #ffffff;
+    color: #1c180e;
+}
+
+html[data-theme="light"] .ec-trust-strip {
+    background: linear-gradient(90deg, #faf6ec 0%, #f3ebd5 50%, #faf6ec 100%);
+}
+
+html[data-theme="light"] .ec-trust-icon {
+    background: rgba(212, 175, 55, 0.18);
+    color: #7c5e16;
+}
+
+html[data-theme="light"] .ec-trust-title { color: #1c1910; }
+html[data-theme="light"] .ec-trust-sub { color: #5c5340; }
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1199.98px) {
+    .ec-trust-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    .ec-hero-split {
+        padding: 98px 0 38px;
+    }
+    .ec-hero-split-row {
+        min-height: auto;
+    }
+    .ec-split-media-frame {
+        height: 360px !important;
+        border-radius: 20px;
+    }
+    .ec-trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ec-split-media-frame {
+        height: 290px !important;
+    }
+    .ec-trust-grid {
+        grid-template-columns: 1fr;
+    }
+    .ec-trust-item {
+        padding: 4px 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ec-stagger,
+    .ec-split-slide.active .ec-split-img {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+    .ec-split-progress-fill {
+        transition: none !important;
+        width: 100% !important;
+    }
+}
