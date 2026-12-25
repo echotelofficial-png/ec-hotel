@@ -156,7 +156,6 @@
                     'images/rooms/854.jpg',
                     '854.jpg'
                 ],
-                // Magdagdag lang ng photos sa images/facilities/ (automatic lalabas ang thumbnails kapag meron)
                 gallery: [
                     {
                         paths: [
@@ -212,7 +211,7 @@
             { id: 11, name: 'Toiletries',           bi_icon: 'bi-droplet-fill',     icon_url: 'images/features/star-fill.svg', description: 'Complimentary bath essentials and toiletries replenished for guest comfort.' }
         ],
 
-        // 4 Official Room Types & Rates (May Multi-Photo Gallery bawat kwarto — palitan lang ng bath/veranda shots kung meron na)
+        // 4 Official Room Types & Rates
         rooms: [
             {
                 id: 1,
@@ -1027,7 +1026,6 @@
         return `<i class="${escapeHtml(cls)}" aria-hidden="true"></i>`;
     }
 
-    // Async image path resolver para sa Multi-Photo Galleries (tinatanggal ang optional photos kung wala pang file)
     function probeImage(url) {
         return new Promise(function (resolve) {
             const img = new Image();
@@ -1747,7 +1745,6 @@
         nodes.forEach(function (el) {
             if (el.closest('#ec-immersive-loader, #site-header, #ec-quick-fab, .modal')) return;
 
-            // 1. Ihanda ang initial hidden state nang isang beses lang
             if (el.dataset.ecSrPrepared !== '1') {
                 el.dataset.ecSrPrepared = '1';
                 el.classList.add('ec-sr-ready');
@@ -1761,7 +1758,6 @@
                 }
             }
 
-            // 2. I-observe kapag ready na ang observer at hindi pa na-observe
             if (observer && el.dataset.ecSrObserved !== '1' && !el.classList.contains('ec-sr-visible')) {
                 el.dataset.ecSrObserved = '1';
                 observer.observe(el);
@@ -1802,51 +1798,5 @@
         setTimeout(activateScrollReveal, 120);
     }, { once: true });
 
-    // Fail-safe para siguradong lilitaw ang elements
     setTimeout(activateScrollReveal, 3600);
-})();
-document.addEventListener('DOMContentLoaded', () => {
-    const slides = document.querySelectorAll('.ec-hero-slide');
-    if (slides.length <= 1) return;
-
-    let currentSlide = 0;
-    setInterval(() => {
-        slides[currentSlide].classList.remove('active');
-        currentSlide = (currentSlide + 1) % slides.length;
-        slides[currentSlide].classList.add('active');
-    }, 6000);
-});
-// ===== HERO SCROLL PARALLAX & SUBTLE FADE =====
-(function () {
-    const hero = document.getElementById('home');
-    const slidesWrap = document.getElementById('heroSlidesInner');
-    const heroContent = document.querySelector('#home .ec-hero-content');
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!hero || !slidesWrap || prefersReduced) return;
-
-    let ticking = false;
-    function updateHeroParallax() {
-        const scrollY = window.scrollY || window.pageYOffset;
-        const heroHeight = hero.offsetHeight || window.innerHeight;
-
-        if (scrollY <= heroHeight) {
-            const bgOffset = scrollY * 0.28; // banayad na parallax sa background
-            slidesWrap.style.transform = `translate3d(0, ${bgOffset}px, 0)`;
-
-            if (heroContent) {
-                const progress = Math.min(scrollY / (heroHeight * 0.85), 1);
-                heroContent.style.opacity = String(1 - progress * 0.72);
-                heroContent.style.transform = `translate3d(0, ${scrollY * 0.12}px, 0)`;
-            }
-        }
-        ticking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            window.requestAnimationFrame(updateHeroParallax);
-            ticking = true;
-        }
-    }, { passive: true });
 })();
