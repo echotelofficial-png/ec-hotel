@@ -510,3 +510,217 @@
         width: 100% !important;
     }
 }
+/* =========================================================
+   SPLIT ASYMMETRIC LUXURY HERO
+   ========================================================= */
+.ec-hero-split {
+    position: relative;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(212, 175, 55, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.10) 0%, transparent 38%),
+        #09090b;
+    padding: 112px 0 48px;
+    overflow: hidden;
+}
+
+.ec-hero-split-row {
+    min-height: calc(100svh - 210px);
+}
+
+.ec-split-logo {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(212, 175, 55, 0.85);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    flex-shrink: 0;
+}
+
+.ec-split-title {
+    font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: #ffffff;
+}
+
+.ec-split-subtitle {
+    max-width: 540px;
+    font-size: clamp(0.95rem, 1.3vw, 1.06rem);
+    line-height: 1.65;
+    color: rgba(245, 240, 225, 0.86);
+}
+
+.ec-split-glass-dock {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(20, 20, 24, 0.72);
+    border: 1px solid rgba(243, 218, 123, 0.34);
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Right Image Card Frame */
+.ec-split-media-frame {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    background: #121216;
+}
+
+.ec-split-media-frame .ec-hero-slides {
+    position: absolute;
+    inset: 0;
+}
+
+.ec-split-media-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 9, 11, 0.12) 0%,
+        rgba(9, 9, 11, 0.05) 55%,
+        rgba(9, 9, 11, 0.65) 100%
+    );
+    pointer-events: none;
+}
+
+.ec-split-price-pill {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 4;
+    padding: 8px 16px;
+    border-radius: 14px;
+    background: rgba(12, 12, 15, 0.68);
+    border: 1px solid rgba(243, 218, 123, 0.48);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #f5f0e1;
+    line-height: 1.2;
+}
+
+/* Staggered Entrance */
+.ec-stagger {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: ecSplitFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes ecSplitFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   QUICK TRUST STRIP
+   ========================================================= */
+.ec-trust-strip {
+    background: linear-gradient(90deg, #111114 0%, #171510 50%, #111114 100%);
+    border-top: 1px solid rgba(212, 175, 55, 0.32);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.32);
+    padding: 18px 0;
+}
+
+.ec-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    align-items: center;
+}
+
+.ec-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 8px;
+}
+
+.ec-trust-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    color: #f3da7b;
+    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ec-trust-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f5f0e1;
+    line-height: 1.2;
+}
+
+.ec-trust-sub {
+    font-size: 0.76rem;
+    color: rgba(245, 240, 225, 0.68);
+    line-height: 1.25;
+}
+
+/* Light Mode Support for Trust Strip */
+html[data-theme="light"] .ec-trust-strip {
+    background: linear-gradient(90deg, #faf6ec 0%, #f3ebd5 50%, #faf6ec 100%);
+}
+html[data-theme="light"] .ec-trust-icon {
+    background: rgba(212, 175, 55, 0.18);
+    color: #7c5e16;
+}
+html[data-theme="light"] .ec-trust-title { color: #1c1910; }
+html[data-theme="light"] .ec-trust-sub { color: #5c5340; }
+
+/* Responsive */
+@media (max-width: 1199.98px) {
+    .ec-trust-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    .ec-hero-split {
+        padding: 96px 0 36px;
+    }
+    .ec-split-media-frame {
+        height: 360px;
+        border-radius: 20px;
+    }
+    .ec-trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ec-split-media-frame {
+        height: 290px;
+    }
+    .ec-trust-grid {
+        grid-template-columns: 1fr;
+    }
+    .ec-trust-item {
+        padding: 4px 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ec-stagger {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+}

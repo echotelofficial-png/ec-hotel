@@ -469,93 +469,155 @@
     <div id="site-header"></div>
 
     <!-- Full-Screen Image Hero with Docked Glassmorphism Quick-Booking Bar -->
-<section class="ec-hero-fullscreen ec-hero-has-dock" id="home" aria-label="E & C Hotel Hero">
-    <div class="ec-hero-slides" id="heroSlidesInner" aria-hidden="true"></div>
-    <div class="ec-hero-overlay" aria-hidden="true"></div>
+<!-- ===== SPLIT ASYMMETRIC LUXURY HERO + TRUST STRIP ===== -->
+<section class="ec-hero-split" id="home" aria-label="E & C Hotel Hero">
+    <div class="container">
+        <div class="row align-items-center g-4 g-lg-5 ec-hero-split-row">
 
-    <div class="container ec-hero-content text-center">
-        <img src="./images/ec_logo.png" alt="E & C Hotel Logo" class="hero-logo-badge"
-             onerror="this.onerror=null;this.src='./images/ec_logo_2.png';">
+            <!-- LEFT COLUMN: Brand, Headline, CTAs & Glass Quick-Booking -->
+            <div class="col-lg-6 ec-hero-left">
+                <div class="d-flex align-items-center gap-3 mb-3 ec-stagger" style="--delay: 0.05s;">
+                    <img src="./images/ec_logo.png" alt="E & C Hotel Logo" class="ec-split-logo"
+                         onerror="this.onerror=null;this.src='./images/ec_logo_2.png';">
+                    <span class="ec-hero-badge">
+                        <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Airport Road, Brgy. 47 Bengcag, Laoag City
+                    </span>
+                </div>
 
-        <div class="mb-3">
-            <span class="ec-hero-badge">
-                <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-                Airport Road, Brgy. 47 Bengcag, Laoag City
-            </span>
-        </div>
+                <h1 class="ec-split-title h-font mb-3 ec-stagger" style="--delay: 0.14s;">
+                    Experience True <span class="ec-gold-text">Ilocano Hospitality</span>
+                </h1>
 
-        <h1 class="ec-hero-title h-font mb-3">
-            Experience True <span class="ec-gold-text">Ilocano Hospitality</span>
-        </h1>
+                <p class="ec-split-subtitle mb-4 ec-stagger" id="heroTagline" style="--delay: 0.22s;">
+                    Comfortable, pet-friendly stays inclusive of breakfast, Function Hall,
+                    free parking, and airport transfer just minutes from Laoag International Airport &amp; NWU.
+                </p>
 
-        <p class="ec-hero-subtitle mx-auto mb-4" id="heroTagline">
-            Comfortable, pet-friendly stays inclusive of breakfast, Function Hall, free parking, and airport transfer.
-        </p>
+                <div class="d-flex flex-wrap gap-3 mb-4 ec-stagger" style="--delay: 0.30s;">
+                    <a href="rooms.html" class="btn ec-hero-btn-primary rounded-pill px-4 py-2 fw-semibold">
+                        <i class="bi bi-door-open me-1"></i> Explore Rooms
+                    </a>
+                    <a href="contact.html" class="btn ec-hero-btn-outline rounded-pill px-4 py-2 fw-semibold">
+                        <i class="bi bi-calendar-check me-1"></i> Book / Inquire Now
+                    </a>
+                </div>
 
-        <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-            <a href="rooms.html" class="btn ec-hero-btn-primary rounded-pill px-4 py-2 fw-semibold">
-                <i class="bi bi-door-open me-1"></i> Explore Rooms
-            </a>
-            <a href="contact.html" class="btn ec-hero-btn-outline rounded-pill px-4 py-2 fw-semibold">
-                <i class="bi bi-calendar-check me-1"></i> Book / Inquire Now
-            </a>
-        </div>
+                <!-- Compact Docked Glass Quick-Booking Bar -->
+                <div class="ec-split-glass-dock ec-stagger" id="availability-section" style="--delay: 0.38s;">
+                    <form method="GET" action="rooms.html">
+                        <div class="row g-2 align-items-end">
+                            <div class="col-6 col-sm-6">
+                                <label for="idx_check_in" class="form-label ec-glass-label mb-1">Check-in</label>
+                                <input type="date" id="idx_check_in" name="check_in" class="form-control ec-glass-input shadow-none">
+                            </div>
+                            <div class="col-6 col-sm-6">
+                                <label for="idx_check_out" class="form-label ec-glass-label mb-1">Check-out</label>
+                                <input type="date" id="idx_check_out" name="check_out" class="form-control ec-glass-input shadow-none">
+                            </div>
+                            <div class="col-4">
+                                <label for="idx_adults" class="form-label ec-glass-label mb-1">Adults</label>
+                                <select id="idx_adults" name="adults" class="form-select ec-glass-input shadow-none">
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label for="idx_children" class="form-label ec-glass-label mb-1">Kids</label>
+                                <select id="idx_children" name="children" class="form-select ec-glass-input shadow-none">
+                                    <option value="0" selected>0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label for="idx_pets" class="form-label ec-glass-label mb-1">Pets</label>
+                                <select id="idx_pets" name="pet_friendly" class="form-select ec-glass-input shadow-none">
+                                    <option value="">Any</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <button type="submit" class="btn ec-hero-btn-primary w-100 rounded-3 fw-semibold py-2 d-inline-flex align-items-center justify-content-center">
+                                    <i class="bi bi-search me-2"></i> Check Room Availability
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
 
-        <!-- Docked Glassmorphism Quick-Booking Bar -->
-        <div class="ec-hero-glass-dock text-start" id="availability-section">
-            <form method="GET" action="rooms.html">
-                <div class="row g-2 g-md-3 align-items-end">
-                    <div class="col-lg-2 col-md-4 col-6">
-                        <label for="idx_check_in" class="form-label ec-glass-label mb-1">Check-in</label>
-                        <input type="date" id="idx_check_in" name="check_in" class="form-control ec-glass-input shadow-none">
+            <!-- RIGHT COLUMN: Editorial Image Card Slideshow + Controls -->
+            <div class="col-lg-6 ec-hero-right ec-stagger" style="--delay: 0.25s;">
+                <div class="ec-split-media-frame">
+                    <div class="ec-hero-slides" id="heroSlidesInner" aria-hidden="true"></div>
+                    <div class="ec-split-media-vignette" aria-hidden="true"></div>
+
+                    <!-- Floating Top-Right Highlight Pill -->
+                    <div class="ec-split-price-pill">
+                        <span class="small d-block text-uppercase" style="letter-spacing: 0.06em; opacity: 0.85;">Rates from</span>
+                        <strong class="fs-5" style="color: #f3da7b;">₱1,440<small class="fw-normal fs-6 text-white"> / night</small></strong>
                     </div>
-                    <div class="col-lg-2 col-md-4 col-6">
-                        <label for="idx_check_out" class="form-label ec-glass-label mb-1">Check-out</label>
-                        <input type="date" id="idx_check_out" name="check_out" class="form-control ec-glass-input shadow-none">
-                    </div>
-                    <div class="col-lg-2 col-md-4 col-6">
-                        <label for="idx_adults" class="form-label ec-glass-label mb-1">Adults</label>
-                        <select id="idx_adults" name="adults" class="form-select ec-glass-input shadow-none">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                        </select>
-                    </div>
-                    <div class="col-lg-2 col-md-4 col-6">
-                        <label for="idx_children" class="form-label ec-glass-label mb-1">Children</label>
-                        <select id="idx_children" name="children" class="form-select ec-glass-input shadow-none">
-                            <option value="0">0</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                        </select>
-                    </div>
-                    <div class="col-lg-2 col-md-4 col-12">
-                        <label for="idx_pets" class="form-label ec-glass-label mb-1">Pets</label>
-                        <select id="idx_pets" name="pet_friendly" class="form-select ec-glass-input shadow-none">
-                            <option value="">Any Room</option>
-                            <option value="1">Pet-Friendly Only</option>
-                        </select>
-                    </div>
-                    <div class="col-lg-2 col-md-4 col-12">
-                        <button type="submit" class="btn ec-hero-btn-primary w-100 rounded-3 fw-semibold d-inline-flex align-items-center justify-content-center py-2">
-                            <i class="bi bi-search me-2"></i>Search
-                        </button>
+
+                    <!-- Slide Indicator Dots + Gold Progress Bar -->
+                    <div class="ec-hero-controls" id="heroControls" aria-label="Hero slide navigation">
+                        <div class="ec-hero-dots" id="heroDots" role="tablist" aria-label="Select hero slide"></div>
+                        <div class="ec-hero-progress-track" aria-hidden="true">
+                            <div class="ec-hero-progress-fill" id="heroProgressFill"></div>
+                        </div>
                     </div>
                 </div>
-            </form>
+            </div>
+
         </div>
     </div>
-    <!-- Slide Indicator Dots + Gold Progress Bar -->
-        <div class="ec-hero-controls" id="heroControls" aria-label="Hero slide navigation">
-            <div class="ec-hero-dots" id="heroDots" role="tablist" aria-label="Select hero slide"></div>
-            <div class="ec-hero-progress-track" aria-hidden="true">
-                <div class="ec-hero-progress-fill" id="heroProgressFill"></div>
-            </div>
-        </div>
 </section>
 
+<!-- ===== QUICK TRUST STRIP SA ILALIM NG HERO ===== -->
+<section class="ec-trust-strip" aria-label="Hotel Key Amenities">
+    <div class="container">
+        <div class="ec-trust-grid">
+            <div class="ec-trust-item">
+                <span class="ec-trust-icon"><i class="bi bi-cup-hot-fill" aria-hidden="true"></i></span>
+                <div>
+                    <div class="ec-trust-title">Free Breakfast</div>
+                    <div class="ec-trust-sub">Included in all rooms</div>
+                </div>
+            </div>
+            <div class="ec-trust-item">
+                <span class="ec-trust-icon"><i class="bi bi-heart-fill" aria-hidden="true"></i></span>
+                <div>
+                    <div class="ec-trust-title">Pet-Friendly</div>
+                    <div class="ec-trust-sub">Small &amp; big pets welcome</div>
+                </div>
+            </div>
+            <div class="ec-trust-item">
+                <span class="ec-trust-icon"><i class="bi bi-airplane-fill" aria-hidden="true"></i></span>
+                <div>
+                    <div class="ec-trust-title">Free Airport Transfer</div>
+                    <div class="ec-trust-sub">Minutes from Laoag Airport</div>
+                </div>
+            </div>
+            <div class="ec-trust-item">
+                <span class="ec-trust-icon"><i class="bi bi-clock-fill" aria-hidden="true"></i></span>
+                <div>
+                    <div class="ec-trust-title">24/7 Front Desk</div>
+                    <div class="ec-trust-sub">Ready anytime you arrive</div>
+                </div>
+            </div>
+            <div class="ec-trust-item">
+                <span class="ec-trust-icon"><i class="bi bi-building-fill" aria-hidden="true"></i></span>
+                <div>
+                    <div class="ec-trust-title">Function Hall</div>
+                    <div class="ec-trust-sub">Events &amp; conferences</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
     
 
     <!-- Room Rates -->
