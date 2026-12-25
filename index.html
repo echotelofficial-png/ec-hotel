@@ -468,44 +468,86 @@
 <body>
     <div id="site-header"></div>
 
-    <!-- Full-Screen Image Hero -->
-    <section class="ec-hero-fullscreen" id="home" aria-label="E & C Hotel Hero">
-        <div class="ec-hero-slides" id="heroSlidesInner" aria-hidden="true"></div>
-        <div class="ec-hero-overlay" aria-hidden="true"></div>
+    <!-- Full-Screen Image Hero with Docked Glassmorphism Quick-Booking Bar -->
+<section class="ec-hero-fullscreen ec-hero-has-dock" id="home" aria-label="E & C Hotel Hero">
+    <div class="ec-hero-slides" id="heroSlidesInner" aria-hidden="true"></div>
+    <div class="ec-hero-overlay" aria-hidden="true"></div>
 
-        <div class="container ec-hero-content text-center">
-            <img src="./images/ec_logo.png" alt="E & C Hotel Logo" class="hero-logo-badge"
-                 onerror="this.onerror=null;this.src='./images/ec_logo_2.png';">
+    <div class="container ec-hero-content text-center">
+        <img src="./images/ec_logo.png" alt="E & C Hotel Logo" class="hero-logo-badge"
+             onerror="this.onerror=null;this.src='./images/ec_logo_2.png';">
 
-            <div class="mb-3">
-                <span class="ec-hero-badge">
-                    <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-                    Airport Road, Brgy. 47 Bengcag, Laoag City
-                </span>
-            </div>
-
-            <h1 class="ec-hero-title h-font mb-3">
-                Experience True <span class="ec-gold-text">Ilocano Hospitality</span>
-            </h1>
-
-            <p class="ec-hero-subtitle mx-auto mb-4" id="heroTagline">
-                Comfortable, pet-friendly stays inclusive of breakfast, Function Hall, free parking, and airport transfer.
-            </p>
-
-            <div class="d-flex flex-wrap justify-content-center gap-3">
-                <a href="rooms.html" class="btn ec-hero-btn-primary rounded-pill px-4 py-2 fw-semibold">
-                    <i class="bi bi-door-open me-1"></i> Explore Rooms
-                </a>
-                <a href="contact.html" class="btn ec-hero-btn-outline rounded-pill px-4 py-2 fw-semibold">
-                    <i class="bi bi-calendar-check me-1"></i> Book / Inquire Now
-                </a>
-            </div>
+        <div class="mb-3">
+            <span class="ec-hero-badge">
+                <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                Airport Road, Brgy. 47 Bengcag, Laoag City
+            </span>
         </div>
 
-        <a href="#availability-section" class="ec-hero-scroll" aria-label="Scroll to room search">
-            <i class="bi bi-chevron-down"></i>
-        </a>
-    </section>
+        <h1 class="ec-hero-title h-font mb-3">
+            Experience True <span class="ec-gold-text">Ilocano Hospitality</span>
+        </h1>
+
+        <p class="ec-hero-subtitle mx-auto mb-4" id="heroTagline">
+            Comfortable, pet-friendly stays inclusive of breakfast, Function Hall, free parking, and airport transfer.
+        </p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+            <a href="rooms.html" class="btn ec-hero-btn-primary rounded-pill px-4 py-2 fw-semibold">
+                <i class="bi bi-door-open me-1"></i> Explore Rooms
+            </a>
+            <a href="contact.html" class="btn ec-hero-btn-outline rounded-pill px-4 py-2 fw-semibold">
+                <i class="bi bi-calendar-check me-1"></i> Book / Inquire Now
+            </a>
+        </div>
+
+        <!-- Docked Glassmorphism Quick-Booking Bar -->
+        <div class="ec-hero-glass-dock text-start" id="availability-section">
+            <form method="GET" action="rooms.html">
+                <div class="row g-2 g-md-3 align-items-end">
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <label for="idx_check_in" class="form-label ec-glass-label mb-1">Check-in</label>
+                        <input type="date" id="idx_check_in" name="check_in" class="form-control ec-glass-input shadow-none">
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <label for="idx_check_out" class="form-label ec-glass-label mb-1">Check-out</label>
+                        <input type="date" id="idx_check_out" name="check_out" class="form-control ec-glass-input shadow-none">
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <label for="idx_adults" class="form-label ec-glass-label mb-1">Adults</label>
+                        <select id="idx_adults" name="adults" class="form-select ec-glass-input shadow-none">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <label for="idx_children" class="form-label ec-glass-label mb-1">Children</label>
+                        <select id="idx_children" name="children" class="form-select ec-glass-input shadow-none">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-12">
+                        <label for="idx_pets" class="form-label ec-glass-label mb-1">Pets</label>
+                        <select id="idx_pets" name="pet_friendly" class="form-select ec-glass-input shadow-none">
+                            <option value="">Any Room</option>
+                            <option value="1">Pet-Friendly Only</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-12">
+                        <button type="submit" class="btn ec-hero-btn-primary w-100 rounded-3 fw-semibold d-inline-flex align-items-center justify-content-center py-2">
+                            <i class="bi bi-search me-2"></i>Search
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
 
     <!-- Find Your Ideal Room Bar -->
     <div class="container px-3 px-md-4 availability-form" id="availability-section">

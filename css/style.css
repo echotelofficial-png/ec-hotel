@@ -310,3 +310,67 @@
         max-width: 280px;
     }
 }
+/* =========================================================
+   GLASSMORPHISM HERO + DOCKED QUICK-BOOKING BAR
+   ========================================================= */
+.ec-hero-has-dock .ec-hero-content {
+    max-width: 1080px;
+    padding: 108px 18px 44px;
+}
+
+.ec-hero-glass-dock {
+    width: 100%;
+    max-width: 1020px;
+    margin: 22px auto 0;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(12, 12, 15, 0.56);
+    border: 1px solid rgba(243, 218, 123, 0.36);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.ec-glass-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #f3da7b;
+    text-shadow: none;
+}
+
+.ec-glass-input {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #ffffff !important;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color-scheme: dark; /* para puti ang calendar icon */
+}
+
+.ec-glass-input:focus {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.22) !important;
+    color: #ffffff !important;
+}
+
+.ec-glass-input option {
+    background-color: #141418;
+    color: #f5f0e1;
+}
+
+@media (max-width: 767.98px) {
+    .ec-hero-has-dock .ec-hero-content {
+        padding: 96px 14px 36px;
+    }
+
+    .ec-hero-glass-dock {
+        padding: 14px;
+        margin-top: 16px;
+        border-radius: 16px;
+    }
+}
